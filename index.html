@@ -149,9 +149,18 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
     <article class="site" data-home="https://cn1.ifn.watch/" data-href="https://cn1.ifn.watch/" tabindex="0" role="link" aria-label="打开IFN影视主页"><div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">IFN影视</span></div><p class="site-desc">提供4K画质影视内容，部分功能有登录或积分限制。</p><div class="result empty"></div></article>
 </section>
 <script>
-document.querySelectorAll('.directory-site[data-home]').forEach(card=>{
-  card.addEventListener('click',()=>window.open(card.dataset.home,'_blank','noopener,noreferrer'));
-  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.open(card.dataset.home,'_blank','noopener,noreferrer')}});
+document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
+  card.dataset.href=card.dataset.home;
+  card.addEventListener('click',e=>{
+    if(e.target.closest('a'))return;
+    window.open(card.dataset.home,'_blank','noopener,noreferrer');
+  });
+  card.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){
+      e.preventDefault();
+      window.open(card.dataset.home,'_blank','noopener,noreferrer');
+    }
+  });
 });
 </script>
 <section class="rank-section" id="dramaRankings" aria-label="电视剧与网络剧热播榜">
