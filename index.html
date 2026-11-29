@@ -219,8 +219,6 @@ function applySiteIcons(root=document){
       return;
     }
 
-    const img=card.querySelector('.site-icon');
-    if(!img)return;
     const home=card.dataset.home||card.dataset.href;
     try{
       const siteUrl=new URL(home,location.href);
