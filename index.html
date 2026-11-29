@@ -107,6 +107,12 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 #platformGrid .site-icon{object-fit:contain}
 @media(max-width:700px){#platformGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 
+/* Auete影视：恢复常规卡片排版，标题栏在上、简介完整显示在下 */
+#platformGrid .site.auete-card{height:auto!important;min-height:114px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden!important}
+#platformGrid .site.auete-card .site-head{height:66px!important;min-height:66px!important;flex:0 0 66px!important}
+#platformGrid .site.auete-card .site-desc{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:44px!important;height:auto!important;margin:0!important;padding:5px 12px 10px!important;text-align:center!important;font-size:11px!important;line-height:1.6!important;color:#6e7d91!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+@media(max-width:700px){#platformGrid .site.auete-card{min-height:106px!important}#platformGrid .site.auete-card .site-head{height:60px!important;min-height:60px!important;flex-basis:60px!important}#platformGrid .site.auete-card .site-desc{min-height:40px!important;padding:4px 9px 8px!important;font-size:10px!important}}
+
 /* 全平台取消图标，平台名称居中并在悬停时欢快跳动 */
 .site-icon{display:none!important}
 .site-head{position:relative;justify-content:center!important;align-items:center!important}
@@ -208,7 +214,7 @@ function shouldKeepResource(resource,status){return resource.category==='online_
 function renderCards(){
   grid.innerHTML='';
   for(const p of ordered){
-    const el=document.createElement('article');el.className='site';el.dataset.id=p.id;el.dataset.home=siteHome(p);el.dataset.href=el.dataset.home;el.tabIndex=0;el.setAttribute('role','link');el.setAttribute('aria-label',`打开${p.name}主页`);
+    const el=document.createElement('article');el.className='site'+(isAueteSite(p)?' auete-card':'');el.dataset.id=p.id;el.dataset.home=siteHome(p);el.dataset.href=el.dataset.home;el.tabIndex=0;el.setAttribute('role','link');el.setAttribute('aria-label',`打开${p.name}主页`);
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
