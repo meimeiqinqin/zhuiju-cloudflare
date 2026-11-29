@@ -92,6 +92,19 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 }
 @media(prefers-reduced-motion:reduce){.site:hover .site-icon,.site:focus-visible .site-icon{animation:none}}
 
+/* 状态与需要梯子标签固定左右并排，不换行 */
+#platformGrid .site .status-group{
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:nowrap!important;white-space:nowrap!important;
+  gap:5px!important;flex:0 0 auto!important;
+}
+#platformGrid .site .status-group .status,
+#platformGrid .site .status-group .ladder-tag{
+  display:inline-flex!important;align-items:center!important;
+  flex:0 0 auto!important;white-space:nowrap!important;
+}
+
 /* 全部平台卡片统一采用左上角紧凑样式 */
 #platformGrid .site{height:68px;min-height:68px;justify-content:flex-start;overflow:visible}
 #platformGrid .site-head{height:66px;min-height:66px;align-items:center!important}
@@ -293,7 +306,7 @@ function renderCards(){
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
-    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${(p.status==='访问受限'||needsLadder(p))?'<span class="ladder-tag">🪜 需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
+    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">🪜 需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
     grid.appendChild(el);
   }
 }
