@@ -107,11 +107,12 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 #platformGrid .site-icon{object-fit:contain}
 @media(max-width:700px){#platformGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 
-/* Auete影视：恢复常规卡片排版，标题栏在上、简介完整显示在下 */
-#platformGrid .site.auete-card{height:auto!important;min-height:114px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden!important}
-#platformGrid .site.auete-card .site-head{height:66px!important;min-height:66px!important;flex:0 0 66px!important}
-#platformGrid .site.auete-card .site-desc{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:44px!important;height:auto!important;margin:0!important;padding:5px 12px 10px!important;text-align:center!important;font-size:11px!important;line-height:1.6!important;color:#6e7d91!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
-@media(max-width:700px){#platformGrid .site.auete-card{min-height:106px!important}#platformGrid .site.auete-card .site-head{height:60px!important;min-height:60px!important;flex-basis:60px!important}#platformGrid .site.auete-card .site-desc{min-height:40px!important;padding:4px 9px 8px!important;font-size:10px!important}}
+/* Auete影视：保持统一卡片高度，名称与简介均左对齐 */
+#platformGrid .site.auete-card{height:68px!important;min-height:68px!important;max-height:68px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden!important}
+#platformGrid .site.auete-card .site-head{height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;justify-content:flex-start!important;align-items:center!important;padding:5px 12px!important}
+#platformGrid .site.auete-card .site-name{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;max-width:calc(100% - 95px)!important;flex:1!important;text-align:left!important;font-size:13px!important}
+#platformGrid .site.auete-card .site-desc{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:0!important;height:26px!important;margin:0!important;padding:1px 12px 4px!important;text-align:left!important;font-size:10px!important;line-height:1.5!important;color:#6e7d91!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:700px){#platformGrid .site.auete-card{height:62px!important;min-height:62px!important;max-height:62px!important}#platformGrid .site.auete-card .site-head{height:33px!important;min-height:33px!important;max-height:33px!important;flex-basis:33px!important;padding:4px 9px!important}#platformGrid .site.auete-card .site-name{font-size:11px!important;max-width:calc(100% - 75px)!important}#platformGrid .site.auete-card .site-desc{height:25px!important;padding:0 9px 3px!important;font-size:9px!important}}
 
 /* 全平台取消图标，平台名称居中并在悬停时欢快跳动 */
 .site-icon{display:none!important}
