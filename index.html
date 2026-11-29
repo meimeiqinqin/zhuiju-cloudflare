@@ -67,7 +67,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 /* 全站统一紧凑小卡片：仅保留图标、平台名与必要的搜索结果 */
 .site{min-height:68px;height:auto;border-radius:14px;display:flex;flex-direction:column;justify-content:center;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 .site-head{min-height:66px;padding:10px 12px;display:flex;align-items:center;justify-content:flex-start;gap:10px;border:0;background:transparent}
-.site-icon{width:34px;height:34px;flex:0 0 34px;display:block;object-fit:contain;padding:4px;border-radius:11px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.96);box-shadow:0 3px 10px rgba(75,105,145,.09);transform-origin:50% 85%}
+.site-icon{width:42px;height:42px;flex:0 0 42px;display:block;object-fit:contain;padding:3px;border-radius:13px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.98);box-shadow:0 4px 13px rgba(75,105,145,.13);transform-origin:50% 90%}
 .site-name{flex:1;min-width:0;font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .status-group{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;align-self:center}
 .status{font-size:9px;padding:2px 6px}
@@ -77,12 +77,12 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 .site .result.empty{display:none!important}
 .site .result a{font-size:11px;padding:2px 7px}
 .site:hover .site-icon,.site:focus-visible .site-icon{animation:siteIconHop .52s cubic-bezier(.28,.84,.42,1.25)}
-@keyframes siteIconHop{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-8px) rotate(-9deg)}52%{transform:translateY(1px) rotate(5deg)}72%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes siteIconHop{0%,100%{transform:translateY(0) rotate(0) scale(1)}12%{transform:translateY(-13px) rotate(-13deg) scale(1.12)}25%{transform:translateY(1px) rotate(10deg) scale(.94,1.06)}39%{transform:translateY(-9px) rotate(-9deg) scale(1.08)}53%{transform:translateY(0) rotate(7deg) scale(.97,1.04)}68%{transform:translateY(-5px) rotate(-5deg) scale(1.04)}82%{transform:translateY(1px) rotate(3deg) scale(.99,1.02)}}
 .site.directory-site.pending:after{right:8px;bottom:5px;font-size:8px;padding:1px 5px}
 @media(max-width:700px){
  .site{min-height:62px;border-radius:12px}
  .site-head{min-height:60px;padding:8px 9px;gap:7px}
- .site-icon{width:29px;height:29px;flex-basis:29px;border-radius:9px}
+ .site-icon{width:36px;height:36px;flex-basis:36px;border-radius:11px}
  .site-name{font-size:11px}
  .status{font-size:8px;padding:2px 5px}
  .status-group{gap:2px}
