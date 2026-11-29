@@ -200,6 +200,8 @@ function applySiteIcons(root=document){
     'LIBVIO':[2,1],
     '永乐视频':[3,1]
   };
+  const newTemporaryLogoSprite='data:image/webp;base64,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';
+  const newTemporaryLogoPositions={'看看鸭':[0,0],'APP影院':[1,0]};
   root.querySelectorAll('.site').forEach(card=>{
     const img=card.querySelector('.site-icon');
     if(!img)return;
@@ -219,6 +221,20 @@ function applySiteIcons(root=document){
       return;
     }
 
+    const newTemporaryPosition=newTemporaryLogoPositions[name];
+    if(newTemporaryPosition){
+      img.alt=name+' 临时图标（取自用户提供图片）';
+      img.style.visibility='visible';
+      img.style.objectFit='contain';
+      img.style.backgroundImage='url("'+newTemporaryLogoSprite+'")';
+      img.style.backgroundRepeat='no-repeat';
+      img.style.backgroundSize='108px 54px';
+      img.style.backgroundPosition=(-newTemporaryPosition[0]*54)+'px 0';
+      img.style.backgroundColor='transparent';
+      img.style.border='0';
+      img.src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+      return;
+    }
     const home=card.dataset.home||card.dataset.href;
     try{
       const siteUrl=new URL(home,location.href);
