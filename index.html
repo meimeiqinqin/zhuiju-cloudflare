@@ -380,14 +380,14 @@ async function syncFromGitHub(){
         return {id:r.id,name,host:home.hostname,home:home.href,desc:r.summary_short||r.summary||'在线影视平台',status};
       }catch{return null}
     }).filter(Boolean).filter(site=>site.id!=='tdgo'&&!/tdgo\.shop$/i.test(site.host)&&site.name!=='白嫖者联盟');
-    return {synced:true,checkedAt:availabilityData.generated_at||''};
+    return {synced:true,count:sites.length,checkedAt:availabilityData.generated_at||''};
   }catch(error){
     // Offline fallback: keep the last local snapshot's accessible/restricted 4–5-star platforms.
     const threeStarFallbackIds=new Set(['p43','p44','p45','p46']);
     sites=sites.filter(site=>['可访问','访问受限'].includes(site.status)&&!threeStarFallbackIds.has(site.id)&&site.id!=='p27'&&site.id!=='tdgo'&&site.name!=='白嫖者联盟'&&!/tdgo\.shop$/i.test(site.host)).map(site=>({
       ...site,home:(site.id==='p32'||site.name==='樱之空')?'https://skr.skr1.cc:666/':`https://${site.host}/`
     }));
-    return {synced:false,checkedAt:''};
+    return {synced:false,count:sites.length,checkedAt:''};
   }
 }
 async function initialize(){
@@ -403,7 +403,7 @@ async function initialize(){
     directoryGrid.remove();
   }
   const checked=sync.checkedAt?' · 更新时间：'+new Date(sync.checkedAt).toLocaleString('zh-CN'):'';
-  summary.textContent=sync.synced?'GitHub 更新：已同步最新数据'+checked:'GitHub 更新：暂时无法连接，当前使用本地数据';btn.disabled=false;
+  summary.textContent=sync.synced?'GitHub 更新：今日同步 '+sync.count+' 个平台'+checked:'GitHub 更新：暂时无法连接，当前使用本地 '+sync.count+' 个平台数据';btn.disabled=false;
 }
 
 const rankGrid=document.getElementById('rankGrid');
