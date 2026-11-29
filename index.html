@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fb"><title>老婆戒断AI短剧，重新开始追剧任意门</title>
+<style>
+:root{color-scheme:light;--text:#263044;--muted:#718096;--line:rgba(255,255,255,.82);--accent:#6d9fe8}
+*{box-sizing:border-box}
+html{min-height:100%;background:#edf2f8}
+body{margin:0;min-height:100vh;color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98),transparent 35%),radial-gradient(ellipse at 88% 14%,rgba(203,225,255,.78),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(224,232,248,.9),transparent 45%),linear-gradient(135deg,#f8fafc 0%,#eaf0f8 52%,#f7f9fc 100%);background-attachment:fixed;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(3px);opacity:.8}
+body:before{width:390px;height:390px;top:18%;left:-210px;background:radial-gradient(circle,rgba(255,255,255,.95),transparent 70%)}
+body:after{width:470px;height:470px;right:-250px;bottom:0;background:radial-gradient(circle,rgba(191,216,255,.5),transparent 70%)}
+.wrap{max-width:1240px;margin:auto;padding:22px 24px 48px}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:28px;margin:0 0 22px;min-height:0}
+.brand-glass{justify-self:stretch;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;height:104px;min-height:104px;padding:16px 22px;border:1px solid rgba(255,255,255,.96);border-radius:24px;background:linear-gradient(125deg,rgba(255,255,255,.82),rgba(222,235,255,.42) 48%,rgba(255,255,255,.62));backdrop-filter:blur(38px) saturate(195%);-webkit-backdrop-filter:blur(38px) saturate(195%);box-shadow:0 16px 42px rgba(78,99,133,.11),inset 0 1px 0 rgba(255,255,255,.99),inset 0 -1px 0 rgba(196,210,231,.28),0 0 28px rgba(155,190,239,.13)}
+.brand-glass:after{content:"";position:absolute;z-index:-1;top:-65%;left:-45%;width:34%;height:230%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),rgba(195,225,255,.38),transparent);filter:blur(5px);animation:brandSweep 8s ease-in-out infinite;pointer-events:none}
+.brand-glass span{position:relative;z-index:1;max-width:100%;font-size:clamp(20px,2.25vw,29px);line-height:1.25;font-weight:900;letter-spacing:.6px;text-align:center;white-space:normal;color:rgba(255,255,255,.74);background:linear-gradient(105deg,#627fa8 0%,#fdfefe 15%,#8caedb 31%,#f8fbff 45%,#a7c5ec 60%,#6d8fb9 76%,#e9f3ff 90%,#718fb8 100%);background-size:260% 100%;background-position:0% 50%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 16px rgba(105,148,204,.18);filter:drop-shadow(0 2px 3px rgba(93,126,170,.22));animation:liquidChrome 8s ease-in-out infinite}
+.search-panel{justify-self:stretch;width:100%;max-width:none;height:104px;min-height:104px;display:flex;align-items:center;position:relative;padding:17px;border:1px solid rgba(255,255,255,.96);border-radius:20px;margin:0;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.43));backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);box-shadow:0 16px 42px rgba(78,99,133,.10),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(196,210,231,.22)}
+.windowbar{height:42px;display:flex;align-items:center;gap:8px;padding:0 15px;margin-bottom:22px;border:1px solid rgba(255,255,255,.95);border-bottom-color:rgba(206,216,230,.7);border-radius:16px 16px 0 0;background:rgba(255,255,255,.58);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);box-shadow:0 8px 30px rgba(71,91,124,.08),inset 0 1px 0 #fff}
+.windowbar i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.windowbar i:nth-child(1){background:#ff6058}.windowbar i:nth-child(2){background:#ffbd2e}.windowbar i:nth-child(3){background:#28c840}.windowbar span{margin-left:8px;color:#8290a5;font-size:11px;letter-spacing:.35px}
+.hero{margin:0 0 22px;padding:8px 2px 2px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2.2px;color:#7894bd;font-weight:750;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#8eb5ee;box-shadow:0 0 12px rgba(104,157,232,.55)}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.2px;margin:7px 0 5px;font-weight:750;color:#27354b;text-shadow:0 2px 18px rgba(255,255,255,.9)}.sub,.notice{color:var(--muted);font-size:12px}
+.searchrow{display:flex;align-items:stretch;width:100%;height:54px;gap:10px}.searchrow input{flex:1;min-width:0;height:54px;color:#29364b;background:rgba(255,255,255,.76);border:1px solid rgba(205,216,232,.82);border-radius:13px;padding:13px 15px;font-size:15px;outline:none;box-shadow:inset 0 1px 4px rgba(65,84,116,.05),0 1px 0 rgba(255,255,255,.9);transition:border-color .2s,background .2s,box-shadow .2s}.searchrow input::placeholder{color:#a2adbd}.searchrow input:focus{border-color:rgba(121,164,224,.85);background:rgba(255,255,255,.96);box-shadow:0 0 0 4px rgba(130,174,235,.16),inset 0 1px 4px rgba(65,84,116,.05)}
+button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;background:linear-gradient(180deg,#fff 0%,#e8f0fc 100%);color:#426b9f;font-weight:750;padding:0 22px;cursor:pointer;box-shadow:0 5px 16px rgba(86,121,170,.13),inset 0 1px 0 #fff;transition:transform .2s,filter .2s,box-shadow .2s}button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.025);box-shadow:0 8px 22px rgba(86,121,170,.2),inset 0 1px 0 #fff}button:disabled{opacity:.55;cursor:wait}
+.notice{margin:10px 2px 0;line-height:1.65;color:#8491a4}.summary{font-size:12px;color:#7c899d;margin:15px 3px 13px;min-height:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}.site{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.96);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);box-shadow:0 8px 24px rgba(75,94,127,.09),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(194,207,226,.22);transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,background .24s;will-change:transform}
+.site:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,1),transparent);pointer-events:none}.site:hover,.site:focus-visible{transform:translateY(-5px) scale(1.018);box-shadow:0 18px 36px rgba(75,94,127,.16),0 0 0 1px rgba(153,185,228,.18),inset 0 1px 0 #fff;border-color:rgba(255,255,255,1);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.62));outline:none}
+.site-head{min-height:46px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.35);border-bottom:1px solid rgba(199,211,229,.42)}.status-group{display:flex;align-items:center;gap:5px;flex:0 0 auto}.ladder-tag{font-size:10px;white-space:nowrap;border-radius:20px;padding:3px 7px;background:rgba(117,151,211,.12);border:1px solid rgba(117,151,211,.24);color:#6284b7}.site-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#34435a}.status{font-size:10px;white-space:nowrap;border-radius:20px;padding:3px 8px;background:rgba(223,231,242,.58);border:1px solid rgba(195,207,224,.5);color:#78869a}.status.ok{background:rgba(90,190,139,.12);border-color:rgba(93,190,145,.2);color:#398b67}.status.warn{background:rgba(236,180,76,.13);border-color:rgba(222,177,96,.22);color:#a67a2c}.status.bad{background:rgba(224,112,112,.1);border-color:rgba(220,135,135,.18);color:#b66b6b}
+.result{min-height:91px;padding:12px;display:flex;align-items:center}.result a{position:relative;display:inline-block;width:fit-content;max-width:100%;padding:3px 8px;font-weight:900;line-height:1.45;text-decoration:none;color:#c93642;border:2px solid rgba(201,54,66,.72);border-radius:4px;background:linear-gradient(135deg,rgba(255,250,250,.56),rgba(255,225,228,.18));box-shadow:inset 0 0 0 1px rgba(201,54,66,.12),0 1px 0 rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(255,255,255,.62);transform:rotate(-2deg);transform-origin:center;animation:stampIn .42s cubic-bezier(.18,.8,.25,1.25) both}.result a:hover{color:#a92132;border-color:rgba(169,33,50,.9);background:rgba(255,235,237,.58);text-decoration:none;transform:rotate(0deg) scale(1.035)}
+@keyframes glassShimmer{0%{background-position:0% 50%;filter:drop-shadow(0 2px 3px rgba(93,126,170,.18))}100%{background-position:100% 50%;filter:drop-shadow(0 3px 8px rgba(93,126,170,.32))}}
+@keyframes liquidChrome{0%,100%{background-position:0% 50%;filter:drop-shadow(0 2px 3px rgba(93,126,170,.18))}50%{background-position:100% 50%;filter:drop-shadow(0 3px 9px rgba(116,154,211,.38))}}
+@keyframes brandSweep{0%,18%{left:-45%;opacity:0}35%{opacity:.9}65%,100%{left:125%;opacity:0}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-13deg) scale(1.7);filter:blur(2px)}65%{opacity:1;transform:rotate(-1deg) scale(.96);filter:blur(0)}100%{opacity:1;transform:rotate(-2deg) scale(1);filter:blur(0)}}.result.empty{color:rgba(112,128,151,.55);font-size:11px;line-height:1.5}.result.loading{color:rgba(112,128,151,.72);font-size:12px}
+@media(max-width:700px){.wrap{padding:14px 12px 30px}.topbar{grid-template-columns:1fr;gap:12px;min-height:0;margin-bottom:16px}.brand-glass{height:82px;min-height:82px;padding:9px 14px;border-radius:19px}.brand-glass span{font-size:20px;line-height:1.28;letter-spacing:.25px;max-width:100%;}.search-panel{height:82px;min-height:82px;padding:12px;border-radius:17px}.searchrow{height:56px;gap:7px}.searchrow input,.searchrow button{height:56px}.searchrow button{padding:0 14px;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.site{border-radius:14px}.site-head{padding:8px}.site-name{font-size:12px}.result{min-height:78px;padding:9px}}
+@media(prefers-reduced-motion:reduce){.site,button{transition:none}.site:hover,.site:focus-visible{transform:none}.result a{animation:none}.brand-glass:after,.brand-glass span{animation:none}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.search-panel,.site,.windowbar{background:rgba(255,255,255,.96)}}
+
+.rank-section{margin:34px 0 8px;padding:22px;border:1px solid rgba(255,255,255,.96);border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.42));backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);box-shadow:0 14px 38px rgba(75,94,127,.09),inset 0 1px 0 #fff}
+.rank-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.rank-eyebrow{font-size:9px;letter-spacing:2.1px;color:#86a2c9;font-weight:800}.rank-heading h2{margin:4px 0 2px;font-size:23px;letter-spacing:-.5px;color:#2c3d57}.rank-heading p{margin:0;color:#8592a6;font-size:12px}.rank-refresh{height:38px;padding:0 15px;font-size:12px;border-radius:11px;white-space:nowrap}.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.rank-card{min-width:0;padding:14px 13px 10px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(255,255,255,.56);box-shadow:0 5px 18px rgba(75,94,127,.055),inset 0 1px 0 #fff}.rank-card h3{margin:0 0 10px;font-size:14px;color:#405b80;display:flex;align-items:center;gap:7px}.rank-card h3:before{content:"";width:6px;height:16px;border-radius:5px;background:linear-gradient(180deg,#9fc2f1,#6f99d2)}.rank-list{list-style:none;padding:0;margin:0}.rank-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(199,211,229,.34);min-width:0}.rank-no{width:18px;flex:0 0 18px;text-align:center;color:#94a1b4;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}.rank-list li:nth-child(-n+3) .rank-no{color:#648dc3}.rank-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:none;padding:0;height:auto;border-radius:0;box-shadow:none;color:#354761;text-align:left;font-size:12px;font-weight:650;cursor:pointer}.rank-title:hover{transform:none;box-shadow:none;background:none;color:#477dbb;text-decoration:underline}.rank-empty,.rank-loading{grid-column:1/-1;padding:20px;text-align:center;color:#8a97a9;font-size:12px}.rank-foot{margin:13px 2px 0;color:#98a3b3;font-size:10px;line-height:1.6}.rank-error{color:#b77c72}
+@media(max-width:980px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rank-section{margin:24px 0 4px;padding:15px 12px;border-radius:18px}.rank-heading h2{font-size:19px}.rank-heading p{font-size:11px}.rank-grid{grid-template-columns:1fr;gap:9px}.rank-card{padding:11px 12px}.rank-list li{padding:6px 0}.rank-title{font-size:13px}.rank-refresh{height:35px;padding:0 12px}}
+</style></head>
+<body><main class="wrap">
+<section class="topbar">
+  <div class="brand-glass" aria-label="老婆戒断AI短剧，重新开始追剧任意门"><span>老婆戒断AI短剧，重新开始追剧任意门</span></div>
+  <div class="search-panel">
+    <div class="searchrow"><input id="movieQuery" type="search" placeholder="两京十五日" autocomplete="off"><button id="searchBtn">搜索影片</button></div>
+  </div>
+</section>
+<div class="summary" id="summary">正在从 GitHub 同步最新可访问平台…</div>
+<section class="grid" id="platformGrid"></section>
+<section class="rank-section" id="dramaRankings" aria-label="电视剧与网络剧热播榜">
+  <div class="rank-heading">
+    <div><div class="rank-eyebrow">MAOYAN WEB HEAT CHARTS</div><h2>电视剧＋网络剧热播榜</h2><p>猫眼榜单 · 四个平台各20部 · 每天自动更新 · 点击剧名只搜索片名</p></div>
+    <button class="rank-refresh" id="rankRefresh" type="button">刷新榜单</button>
+  </div>
+  <div class="rank-grid" id="rankGrid">
+    <div class="rank-loading">正在获取猫眼电视剧＋网络剧榜单…</div>
+  </div>
+  <div class="rank-foot" id="rankFoot">数据来源：猫眼专业版网播热度榜「电视剧＋网络剧」，按腾讯视频、爱奇艺、优酷、芒果TV平台标识分组。</div>
+</section>
+</main>
+<script>
+let sites = [{"id": "p01", "name": "看看鸭", "host": "www.kankanya.me", "desc": "高清无广告新站", "status": "可访问"}, {"id": "p02", "name": "创享影视", "host": "ys.cxkjg.cn", "desc": "无广告三网高峰秒播", "status": "可访问"}, {"id": "p03", "name": "洛雪TV", "host": "tv.lxyy.club", "desc": "4K无广告", "status": "可访问"}, {"id": "p04", "name": "西瓜影视", "host": "www.kanmovie.com", "desc": "没有搜不到的资源", "status": "可访问"}, {"id": "p05", "name": "可可影视", "host": "www.kkys14.com", "desc": "最新Netflix新剧", "status": "无法访问"}, {"id": "p06", "name": "ZIP0", "host": "zip0.com", "desc": "在线影视搜索与播放", "status": "可访问"}, {"id": "p07", "name": "剧OK", "host": "juok3.top", "desc": "最新电视剧、最新电影", "status": "无法访问"}, {"id": "p08", "name": "剧踪影院", "host": "www.juzong01.me", "desc": "海内外SVIP超前更新", "status": "访问受限"}, {"id": "p09", "name": "简云影视", "host": "jianyunys.com", "desc": "纯净无广告／1080P高清秒播", "status": "可访问"}, {"id": "p10", "name": "片库", "host": "4k01.pianku.online", "desc": "纯净无广告／1080P高清秒播", "status": "访问受限"}, {"id": "p11", "name": "66大片网", "host": "www.77dpw.vip", "desc": "免费电影在线观看", "status": "可访问"}, {"id": "p12", "name": "嘀嗒影视", "host": "www.didahd.xyz", "desc": "高分电影聚集地，超清秒播", "status": "访问受限"}, {"id": "p13", "name": "追影", "host": "zhuiying3.cc", "desc": "蓝光高清、无广告免费在线秒播", "status": "无法访问"}, {"id": "p14", "name": "歪比巴卜", "host": "wbbb1.com", "desc": "高清免费视频", "status": "无法访问"}, {"id": "p15", "name": "开心影院", "host": "www.kxyy1.cc", "desc": "最新电影热播电视剧", "status": "无法访问"}, {"id": "p16", "name": "豆花电影网", "host": "dhvideo.cc", "desc": "最新免费电影在线观看", "status": "可访问"}, {"id": "p17", "name": "饭搭子影视", "host": "fdzys.com", "desc": "最新热门电影电视剧动漫综艺", "status": "可访问"}, {"id": "p18", "name": "SA视频", "host": "www.lsjys11.com", "desc": "最新电影电视剧动漫综艺", "status": "可访问"}, {"id": "p19", "name": "91毒舌", "host": "www.duse0.com", "desc": "最新Netflix新剧、4K高清", "status": "无法访问"}, {"id": "p20", "name": "好好看", "host": "www.hhkan2.com", "desc": "4K高清Netflix新剧", "status": "无法访问"}, {"id": "p21", "name": "蛋蛋魔法", "host": "ddmf.net", "desc": "国内外热播剧", "status": "访问受限"}, {"id": "p22", "name": "APP影院", "host": "www.appmovie.art", "desc": "国内外热播剧，纯净无广告", "status": "无法访问"}, {"id": "p23", "name": "Auete影视", "host": "www.aeete.com", "desc": "蓝光超清精品影视", "status": "可访问"}, {"id": "p24", "name": "电影人生", "host": "dyrs.tv", "desc": "高清电影在线观看", "status": "可访问"}, {"id": "p25", "name": "奈飞工厂", "host": "www.netflixgc.com", "desc": "最新美剧", "status": "访问受限"}, {"id": "p26", "name": "PPnix", "host": "www.ppnix.com", "desc": "在线观看电影电视剧", "status": "可访问"}, {"id": "p28", "name": "爱电影", "host": "kuhh4jo.com", "desc": "最新热门电影／电视剧", "status": "可访问"}, {"id": "p29", "name": "937影视", "host": "www.937tv.vip", "desc": "看全网影视剧", "status": "无法访问"}, {"id": "p30", "name": "注视影视", "host": "gaze.red", "desc": "国内海外影视剧资源", "status": "访问受限"}, {"id": "p31", "name": "影夕视频", "host": "yingxivod.com", "desc": "高清免费在线影视，每日更新", "status": "可访问"}, {"id": "p32", "name": "樱之空", "host": "skr.skr1.cc", "desc": "国内外动漫资源", "status": "访问受限"}, {"id": "p33", "name": "爱盼", "host": "www.aipan.me", "desc": "4K影视资源聚合站", "status": "访问受限"}, {"id": "p34", "name": "宅男影视", "host": "zndy.top", "desc": "想看就看", "status": "可访问"}, {"id": "p35", "name": "奈飞工厂", "host": "naifei.fyi", "desc": "国区可访问，资源无广", "status": "无法访问"}, {"id": "p36", "name": "布布追剧", "host": "bubuzhuiju.com", "desc": "速度快，有广告", "status": "无法访问"}, {"id": "p37", "name": "影猫仓库", "host": "www.ymck.pro", "desc": "热门影视剧，有广告", "status": "访问受限"}, {"id": "p38", "name": "独播库", "host": "www.dbku.tv", "desc": "页面无广告，纯净", "status": "可访问"}, {"id": "p39", "name": "爱壹帆", "host": "iyf.tv", "desc": "海外华人影视站", "status": "访问受限"}, {"id": "p40", "name": "LIBVIO", "host": "libviobd.com", "desc": "海外影视老牌网站", "status": "访问受限"}, {"id": "p41", "name": "No影视", "host": "novipnoad.org", "desc": "海外影视剧资源聚合站", "status": "访问受限"}, {"id": "p42", "name": "搜TV啦", "host": "www.sotvla.cc", "desc": "国内海外高清影视剧资源", "status": "可访问"}, {"id": "p43", "name": "4k影视", "host": "www.4kvm.cc", "desc": "有广告／VIP限制", "status": "可访问"}, {"id": "p44", "name": "爱看机器人", "host": "www1.aikanbot.com", "desc": "热门电影电视剧，有跳转广告", "status": "可访问"}, {"id": "p45", "name": "奈菲影视", "host": "www.nfyingshi.com", "desc": "热门美剧", "status": "可访问"}, {"id": "p46", "name": "厂长资源", "host": "www.czzymovie.com", "desc": "高清、秒播不卡顿，有广告", "status": "访问受限"}, {"id": "p47", "name": "极速追剧", "host": "jisuzhuiju.com", "desc": "电影、电视剧、动漫、综艺综合影视站", "status": "待核实"}];
+const rank={'可访问':0,'待核实':1,'访问受限':2,'无法访问':3};
+let ordered=[];
+const grid=document.getElementById('platformGrid'), queryInput=document.getElementById('movieQuery'), btn=document.getElementById('searchBtn'), summary=document.getElementById('summary');
+const cards=new Map();let activeRun=0;btn.disabled=true;
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusClass(s){return s==='可访问'?'ok':s==='访问受限'||s==='待核实'?'warn':'bad'}
+function isAueteSite(p){return /auete|aeete/i.test(`${p.id||''} ${p.name||''} ${p.host||''}`)}
+function needsLadder(p){return ['ddmf','iyf','aipan-me-25','skr-skr1-cc-9','p21','p39','p33','p32'].includes(String(p.id||''))||['蛋蛋魔法','爱壹帆','爱盼','樱之空'].includes(String(p.name||''))}
+function siteHome(p){return p.home||((p.id==='p32'||p.id==='skr-skr1-cc-9'||p.name==='樱之空')?'https://skr.skr1.cc:666/':`https://${p.host}/`)}
+function recommendationStars(resource){const scores=resource&&resource.scores||{};const keys=['more','speed','clean','stable'];const values=keys.map(key=>Number(scores[key]));if(values.some(value=>!Number.isFinite(value)))return 0;return Math.round(values.reduce((sum,value)=>sum+value,0)/keys.length)}
+function shouldKeepResource(resource,status){return resource.category==='online_video'&&['reachable','restricted'].includes(status)&&recommendationStars(resource)>=4&&resource.id!=='tdgo'&&!/tdgo\.shop$/i.test(String(resource.url||''))}
+function renderCards(){
+  grid.innerHTML='';
+  for(const p of ordered){
+    const el=document.createElement('article');el.className='site';el.dataset.id=p.id;el.dataset.home=siteHome(p);el.dataset.href=el.dataset.home;el.tabIndex=0;el.setAttribute('role','link');el.setAttribute('aria-label',`打开${p.name}主页`);
+    el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
+    el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
+    const homeOnly=isAueteSite(p);
+    el.innerHTML=`<div class="site-head"><span class="site-name">${esc(p.name)}</span><span class="status-group">${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}<span class="status ${statusClass(p.status)}">${esc(p.status)}</span></span></div><div class="result ${homeOnly?'empty':''}" id="result-${p.id}">${homeOnly?'仅提供主页入口':'&nbsp;'}</div>`;
+    grid.appendChild(el);
+  }
+}
+function setResult(id,item){
+  const box=document.getElementById('result-'+id);if(!box)return;
+  const card=box.closest('.site');
+  if(!item||!item.url){if(card)card.dataset.href=card.dataset.home;box.className='result empty';box.textContent='';return}
+  if(card)card.dataset.href=item.url;
+  const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title;
+  box.className='result';box.replaceChildren(a);
+}
+async function worker(queue,fn,count=10){let next=0;const runners=Array.from({length:Math.min(count,queue.length)},async()=>{while(next<queue.length){const i=next++;await fn(queue[i],i)}});await Promise.all(runners)}
+async function searchMovies(){
+  const q=queryInput.value.trim();if(!q){summary.textContent='请输入影片名称';queryInput.focus();return}
+  if(!ordered.length){summary.textContent='当前没有已确认可访问的平台';return}
+  const run=++activeRun;btn.disabled=true;btn.textContent='搜索中…';
+  for(const p of ordered){const box=document.getElementById('result-'+p.id);const card=box.closest('.site');if(card)card.dataset.href=card.dataset.home;if(isAueteSite(p)){box.className='result empty';box.textContent='仅提供主页入口';continue;}box.className='result loading';box.textContent='';}
+  let detailFound=0,searchPages=0,finished=0;
+  // 看看鸭沿用已确认可用的前端直达搜索页，不依赖后端函数。
+  const kankanya=ordered.find(p=>p.id==='p01'||p.id==='kankanya'||p.host==='www.kankanya.me');
+  if(kankanya){
+    const searchUrl=`https://www.kankanya.me/search/-------------.html?wd=${encodeURIComponent(q)}`;
+    setResult(kankanya.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&!isAueteSite(p));
+  await worker(otherSites,async p=>{
+    try{
+      const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
+      if(!response.ok)throw new Error('search failed');
+      const data=await response.json();
+      if(run!==activeRun)return;
+      if(data&&data.result){setResult(p.id,data.result);if(data.result.type==='detail')detailFound++;else searchPages++;}else setResult(p.id,null);
+    }catch(e){
+      if(run===activeRun){
+        setResult(p.id,null);
+        const box=document.getElementById('result-'+p.id);
+        if(box){box.textContent='';box.className='result empty';}
+      }
+    }
+    finished++;
+    if(run===activeRun)summary.textContent=`正在搜索「${q}」：看看鸭入口已显示；其他平台已检测 ${finished}/${otherSites.length} 个，识别到 ${detailFound} 个详情页、${searchPages} 个站内搜索页`;
+  },10);
+  if(run===activeRun){summary.textContent=`搜索完成：「${q}」· 看看鸭站内搜索入口已提供；本地双击模式下其他平台搜索需部署到 Cloudflare Pages`;btn.disabled=false;btn.textContent='搜索影片'}
+}
+btn.addEventListener('click',searchMovies);
+queryInput.addEventListener('keydown',e=>{if(e.key==='Enter')searchMovies()});
+async function syncFromGitHub(){
+  const base='https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/';
+  try{
+    const [resourcesResponse,availabilityResponse]=await Promise.all([
+      fetch(base+'resources/resources.json',{cache:'no-store'}),
+      fetch(base+'reports/availability.json',{cache:'no-store'})
+    ]);
+    if(!resourcesResponse.ok||!availabilityResponse.ok)throw new Error('GitHub data unavailable');
+    const [resourcesData,availabilityData]=await Promise.all([resourcesResponse.json(),availabilityResponse.json()]);
+    const statusById=new Map((availabilityData.results||[]).map(x=>[x.resource_id,x.status]));
+    const customJisu=sites.find(site=>site.id==='p47'||site.name==='极速追剧');
+    const eligible=(resourcesData.resources||[]).filter(r=>shouldKeepResource(r,statusById.get(r.id)));
+    sites=eligible.map(r=>{
+      try{
+        const home=new URL(r.url);
+        if(!/^https?:$/.test(home.protocol))return null;
+        const status=statusById.get(r.id)==='reachable'?'可访问':'访问受限';
+        return {id:r.id,name:r.name||r.id,host:home.hostname,home:home.href,desc:r.summary_short||r.summary||'在线影视平台',status};
+      }catch{return null}
+    }).filter(Boolean).filter(site=>site.id!=='tdgo'&&!/tdgo\.shop$/i.test(site.host)&&site.name!=='白嫖者联盟');
+    if(customJisu&&!sites.some(site=>site.id===customJisu.id||site.name===customJisu.name))sites.push({...customJisu,home:`https://${customJisu.host}/`});
+    return {synced:true,checkedAt:availabilityData.generated_at||''};
+  }catch(error){
+    // Offline fallback: keep the last local snapshot's accessible/restricted 4–5-star platforms.
+    const threeStarFallbackIds=new Set(['p43','p44','p45','p46']);
+    sites=sites.filter(site=>(['可访问','访问受限'].includes(site.status)||site.id==='p47')&&!threeStarFallbackIds.has(site.id)&&site.id!=='p27'&&site.id!=='tdgo'&&site.name!=='白嫖者联盟'&&!/tdgo\.shop$/i.test(site.host)).map(site=>({
+      ...site,home:(site.id==='p32'||site.name==='樱之空')?'https://skr.skr1.cc:666/':`https://${site.host}/`
+    }));
+    return {synced:false,checkedAt:''};
+  }
+}
+async function initialize(){
+  const sync=await syncFromGitHub();
+  ordered=sites.map((site,index)=>({...site,index})).sort((a,b)=>Number(isAueteSite(a))-Number(isAueteSite(b))||a.index-b.index);
+  renderCards();
+  const checked=sync.checkedAt?`（检测时间：${new Date(sync.checkedAt).toLocaleString('zh-CN')}）`:'';
+  summary.textContent=`当前显示 ${ordered.length} 个符合保留规则的平台（4–5星／可访问或访问受限）${sync.synced?' · 已同步 GitHub 最新数据'+checked:' · GitHub 暂时无法连接，使用本地筛选快照'}`;btn.disabled=false;
+}
+
+const rankGrid=document.getElementById('rankGrid');
+const rankFoot=document.getElementById('rankFoot');
+const rankRefresh=document.getElementById('rankRefresh');
+const rankConfigs=[
+  {id:'tencent',name:'腾讯视频 · 电视剧＋网络剧'},
+  {id:'iqiyi',name:'爱奇艺 · 电视剧＋网络剧'},
+  {id:'youku',name:'优酷 · 电视剧＋网络剧'},
+  {id:'mango',name:'芒果TV · 电视剧＋网络剧'}
+];
+function cleanDramaTitle(raw){
+  let value=String(raw||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/[\u00a0\u3000]/g,' ').replace(/\s+/g,' ').trim();
+  value=value.replace(/^\s*第?\d{1,3}\s*(?:名|位|[.、．:：)）-])\s*/i,'').replace(/^\s*\d{1,3}\s+/,'').replace(/^\s*第\s*\d{1,3}\s*(?:名|位)?\s*/,'');
+  value=value.replace(/\s*(?:腾讯视频|优酷|爱奇艺|芒果\s*TV)\s*(?:独播|热播|榜单|首播)?\s*/gi,' ').replace(/\s*(?:上线|已上线)\s*\d+\s*天\s*/gi,' ').replace(/\s*(?:全网)?(?:热度|播放量|指数)\s*[:：]?\s*[\d.,万亿]+\s*/gi,' ').replace(/\s+/g,' ').trim();
+  return value;
+}
+function renderRankings(data){
+  rankGrid.innerHTML='';
+  for(const cfg of rankConfigs){
+    const card=document.createElement('section');card.className='rank-card';
+    const heading=document.createElement('h3');heading.textContent=cfg.name;card.appendChild(heading);
+    const list=document.createElement('ol');list.className='rank-list';
+    const items=(data.rankings&&data.rankings[cfg.id])||[];
+    if(!items.length){const empty=document.createElement('div');empty.className='rank-empty';empty.textContent='当前榜单暂无可用条目';card.appendChild(empty)}
+    else items.forEach(item=>{
+      const li=document.createElement('li');
+      const no=document.createElement('span');no.className='rank-no';no.textContent=String(item.rank).padStart(2,'0');
+      // Strictly extract the drama name from raw chart labels such as
+      // "22 早春晴朗 优酷独播 上线92天". Metadata must never enter search.
+      const searchTerm=cleanDramaTitle(item.title);
+      if(!searchTerm)return;
+      const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=searchTerm;title.title=`搜索「${searchTerm}」`;
+      title.addEventListener('click',()=>{queryInput.value=searchTerm;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
+      li.append(no,title);list.appendChild(li);
+    });
+    if(items.length)card.appendChild(list);
+    rankGrid.appendChild(card);
+  }
+  const stamp=data.updatedAt?new Date(data.updatedAt).toLocaleString('zh-CN'):'刚刚';
+  rankFoot.textContent=`数据来源：${data.source||'猫眼电视剧＋网络剧网播热度榜（按平台标识分组）'} · 抓取时间：${stamp} · 点击剧名自动搜索全部影视平台。`;
+}
+async function loadRankings(){
+  rankRefresh.disabled=true;rankRefresh.textContent='更新中…';
+  rankGrid.innerHTML='<div class="rank-loading">正在获取猫眼电视剧＋网络剧榜单…</div>';
+  try{
+    const response=await fetch(`/api/rankings?_=${Date.now()}`,{cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'榜单更新失败');
+    renderRankings(data);
+  }catch(error){
+    rankGrid.innerHTML='<div class="rank-empty rank-error">榜单暂时无法更新，请稍后点击「刷新榜单」重试。</div>';
+    rankFoot.textContent='数据来源：猫眼专业版「电视剧＋网络剧」网播热度榜。若来源暂时不可用，将不会展示过期或虚构数据。';
+  }finally{rankRefresh.disabled=false;rankRefresh.textContent='刷新榜单'}
+}
+rankRefresh.addEventListener('click',loadRankings);
+loadRankings();
+// Refresh at least once every 24 hours while the page remains open.
+setInterval(loadRankings,24*60*60*1000);
+
+initialize();
+</script></body></html>
