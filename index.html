@@ -69,8 +69,9 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 .site-head{min-height:66px;padding:10px 12px;display:flex;align-items:center;justify-content:flex-start;gap:10px;border:0;background:transparent}
 .site-icon{width:34px;height:34px;flex:0 0 34px;display:block;object-fit:contain;padding:4px;border-radius:11px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.96);box-shadow:0 3px 10px rgba(75,105,145,.09);transform-origin:50% 85%}
 .site-name{flex:1;min-width:0;font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.status-group{margin-left:auto}
+.status-group{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;align-self:center}
 .status{font-size:9px;padding:2px 6px}
+.ladder-tag{font-size:9px;padding:2px 6px;line-height:1.25}
 .site-desc{display:none!important}
 .site .result{min-height:0;padding:0 10px 9px;align-items:center}
 .site .result.empty{display:none!important}
@@ -84,6 +85,8 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
  .site-icon{width:29px;height:29px;flex-basis:29px;border-radius:9px}
  .site-name{font-size:11px}
  .status{font-size:8px;padding:2px 5px}
+ .status-group{gap:2px}
+ .ladder-tag{font-size:8px;padding:2px 5px}
  .site .result{padding:0 8px 7px}
  .site .result a{font-size:10px}
 }
@@ -189,7 +192,7 @@ function renderCards(){
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
-    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group">${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}<span class="status ${statusClass(p.status)}">${esc(p.status)}</span></span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result ${homeOnly?'empty':''}" id="result-${p.id}">${homeOnly?'仅提供主页入口':'&nbsp;'}</div>`;
+    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result ${homeOnly?'empty':''}" id="result-${p.id}">${homeOnly?'仅提供主页入口':'&nbsp;'}</div>`;
     grid.appendChild(el);
   }
 }
