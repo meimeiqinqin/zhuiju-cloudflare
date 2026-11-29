@@ -206,6 +206,19 @@ function applySiteIcons(root=document){
     const img=card.querySelector('.site-icon');
     if(!img)return;
     const name=(card.querySelector('.site-name')?.textContent||'').trim();
+    if(name==='真狼影视'){
+      img.alt='真狼影视 图标';
+      img.style.visibility='visible';
+      img.style.objectFit='contain';
+      img.style.backgroundImage='url("data:image/webp;base64,UklGRo4EAABXRUJQVlA4IIIEAADQFQCdASpAAEAAPj0ci0QiIaEUDfysIAPEsYBjePMfrghnItsBdwHoAdKRWTvxg6/7zgfQ/cv59+1XJ/vC/5H/avye/J3lOsof6TjS7Yf8wOaZL1/6fmG+kP+j7h38t/qf+ySB//0U3v2P3xGdo8RFdSERjKm4HtTR+Naot3FtyprFWfDJOuIaBs9la73zdKqJHDPXblmS/4LJkmNhFNgEqqkJPXd60KNIa5yVeAW5oS+KdO0FwAAA/v/+L/DK49/ZPKCvonpRT8ACBEiaFAsX7zQIkLll7jxfLkSBokFJF1GaaW+F++09XODm2DTfnzVFSCwttSCvaSf8rMj9HiY0auWQ+nM9wHe5tlEvZ/QnCA27xayC7oxZK339R/7Z7j/+hpCXEn8HMtLrdfwz05BlPKAh0Sy62eTtfhmFkB4apR/TZWwHY16Pkc8WW+1ZDF2cTYFCzjTwYie7Hv1gv4u/T6GXLjq6LLlhmPe/esiT20i8fcKGNVFAnT+6qG/wr/abQ6XsycXz3JX4TSo/M/4J0thpfF4n6KubavWA4mEq5/OsVK/gx8GBgGFqAHvVweS+AZvjjfXrsw/sMKO5sgwJ5fWDXq5MgqGWvIaRlMVfL/GTwnXlqW1HZsld7Dyz/vD+1fVip8rdav1v9fFmL4gBebdtL+S/4ascRtE1xPfHdh0Yo1oeG0BB2i9foxog4KbD6EJytXJqy6XhsrKblQrZVp9/Cq7WPzqEG468Q2PtgcBOf4kBQAZYXz00CI7T8lT2v5AESR7/TzWr1lAvP5Y/wjFjy9scPHCTMAvXI0N1eitAeFd5cks4OnBIPIUnbVDqRaDl3ohh859XHh6IWzHqdBr5gFzJ4XS/2zj0T/+xzWqRWPxjhEgQhEgJ8yM2a76X8mytTVnIhSbsef97uVEw1YVvDYzd5ZQnvG5uE8kVFfyCNk4Mwam4kO/j/1uHTKygL4qVUCRZ3hT4/79k6Z+uYMoE9be2Zkf65Y2To+p/99W1stvidIVlup0xi6fSv1I2gqoHNTkOc9H5/4c/L2f/7gPv/n/LJR/z4O/5m48794ym/+L1vf1/5m/1eoTHNn0+U3GXmUKaMAwDfmSIoiVe/qsJacwB+v2QZNuJLoUW+OQc4INX2piJO7ryv41Q5tMPX/9Xct8GvMjJMbKcfn/BfLBpcRdUi/xz2+rH3sXfHMwX5jPRy/Hb9kB0NslD5xvWd04WhjUvF6/V/+rDqDfQ2VbsZlX9nM3vUEn+ksCFqbZeZ8nhjJKSyy9PL9gE5+2YZc3tD1Mfm/JVqQDX9mp+Q3HtPSTxtCX/aKM0qFSCS5/pcJZH/paiinM/ngF2qpxh+W8+BxdwHVBZgYZm/qTOez3kdOJoTIsiT2W60scF7W+0X4mbf243nos+5hdkSISO4bTX8eQc5B3bk7gGun6La0UtU6YVt0ETt+JW3FkXIe1ClydjSlT1uucYewEWYd3wsK4dUtuUsMQDwGdX5cbT7SpkCaIRQZGUMo0hygWDC9ZTqIqZV1tyxyil7CmGjgAAAA==")';
+      img.style.backgroundRepeat='no-repeat';
+      img.style.backgroundSize='64px 64px';
+      img.style.backgroundPosition='0 0';
+      img.style.backgroundColor='transparent';
+      img.style.border='0';
+      img.src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+      return;
+    }
     const temporaryPosition=temporaryLogoPositions[name];
     if(temporaryPosition){
       img.alt=name+' 临时图标（取自用户截图）';
