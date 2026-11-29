@@ -114,6 +114,10 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 #platformGrid .site.auete-card .site-desc{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:0!important;height:26px!important;margin:0!important;padding:1px 12px 4px!important;text-align:left!important;font-size:10px!important;line-height:1.5!important;color:#6e7d91!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 @media(max-width:700px){#platformGrid .site.auete-card{height:62px!important;min-height:62px!important;max-height:62px!important}#platformGrid .site.auete-card .site-head{height:33px!important;min-height:33px!important;max-height:33px!important;flex-basis:33px!important;padding:4px 9px!important}#platformGrid .site.auete-card .site-name{font-size:11px!important;max-width:calc(100% - 75px)!important}#platformGrid .site.auete-card .site-desc{height:25px!important;padding:0 9px 3px!important;font-size:9px!important}}
 
+/* Auete影视：左对齐名称保留欢快跳动 */
+#platformGrid .site.auete-card:hover .site-name,
+#platformGrid .site.auete-card:focus-visible .site-name{animation:aueteNameHop 1.05s cubic-bezier(.28,.84,.42,1.15)!important}
+@keyframes aueteNameHop{0%,100%{transform:translateY(0) rotate(0) scale(1)}14%{transform:translateY(-7px) rotate(-5deg) scale(1.12)}28%{transform:translateY(2px) rotate(4deg) scale(.96,1.08)}43%{transform:translateY(-5px) rotate(-3deg) scale(1.08)}58%{transform:translateY(1px) rotate(2deg) scale(.98,1.05)}74%{transform:translateY(-3px) rotate(-1deg) scale(1.04)}88%{transform:translateY(0) rotate(0) scale(1)}}
 /* 全平台取消图标，平台名称居中并在悬停时欢快跳动 */
 .site-icon{display:none!important}
 .site-head{position:relative;justify-content:center!important;align-items:center!important}
