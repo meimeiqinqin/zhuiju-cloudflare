@@ -156,7 +156,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
   position:relative!important;left:auto!important;top:auto!important;
   transform:translate(0,0);margin-left:1em!important;
   width:auto!important;max-width:calc(100% - 95px)!important;
-  flex:1!important;text-align:left!important;font-size:13px!important;
+  flex:1!important;text-align:left!important;font-size:17px!important;
 }
 #platformGrid .site .site-desc{
   display:block!important;visibility:visible!important;opacity:1!important;
@@ -184,7 +184,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 @media(max-width:700px){
   #platformGrid .site{height:62px!important;min-height:62px!important}
   #platformGrid .site .site-head{height:33px!important;min-height:33px!important;max-height:33px!important;flex-basis:33px!important;padding:4px 9px!important}
-  #platformGrid .site .site-name{font-size:11px!important;max-width:calc(100% - 75px)!important}
+  #platformGrid .site .site-name{font-size:14px!important;max-width:calc(100% - 75px)!important}
   #platformGrid .site .site-desc{height:25px!important;padding:0 9px 3px!important;font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){
@@ -294,7 +294,7 @@ const cards=new Map();let activeRun=0;btn.disabled=true;
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function statusClass(s){return s==='可访问'?'ok':s==='访问受限'||s==='待核实'?'warn':'bad'}
 function isAueteSite(p){return /auete|aeete/i.test(`${p.id||''} ${p.name||''} ${p.host||''}`)}
-function needsLadder(p){return ['ddmf','iyf','aipan-me-25','skr-skr1-cc-9','p21','p39','p33','p32'].includes(String(p.id||''))||['蛋蛋魔法','爱壹帆','爱盼','樱之空'].includes(String(p.name||''))}
+function needsLadder(p){return String(p.name||'')!=='樱之空'&&String(p.id||'')!=='skr-skr1-cc-9'&&(['ddmf','iyf','aipan-me-25','p21','p39','p33','p32'].includes(String(p.id||''))||['蛋蛋魔法','爱壹帆','爱盼'].includes(String(p.name||'')))}
 function siteHome(p){return p.home||((p.id==='p32'||p.id==='skr-skr1-cc-9'||p.name==='樱之空')?'https://skr.skr1.cc:666/':`https://${p.host}/`)}
 function recommendationStars(resource){const scores=resource&&resource.scores||{};const keys=['more','speed','clean','stable'];const values=keys.map(key=>Number(scores[key]));if(values.some(value=>!Number.isFinite(value)))return 0;return Math.round(values.reduce((sum,value)=>sum+value,0)/keys.length)}
 function shouldKeepResource(resource,status){return resource.category==='online_video'&&['reachable','restricted'].includes(status)&&recommendationStars(resource)>=4&&resource.id!=='tdgo'&&!/tdgo\.shop$/i.test(String(resource.url||''))}
