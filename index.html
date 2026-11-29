@@ -42,20 +42,14 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 @media(max-width:980px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.rank-section{margin:24px 0 4px;padding:15px 12px;border-radius:18px}.rank-heading h2{font-size:19px}.rank-heading p{font-size:11px}.rank-grid{grid-template-columns:1fr;gap:9px}.rank-card{padding:11px 12px}.rank-list li{padding:6px 0}.rank-title{font-size:13px}.rank-refresh{height:35px;padding:0 12px}}
 
-/* 两组平台卡片统一规格：GitHub 蓝色液态玻璃，观影导航绿色液态玻璃 */
-.guanying-section{margin:28px 0 8px;padding:20px;border:1px solid rgba(105,205,151,.32);border-radius:22px;background:linear-gradient(145deg,rgba(235,255,244,.42),rgba(215,250,229,.22));backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:0 12px 32px rgba(46,145,91,.07),inset 0 1px 0 rgba(255,255,255,.82)}
-.guanying-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-.guanying-heading h2{margin:0;color:#26734b;font-size:19px;letter-spacing:.1px}
-.guanying-heading span{color:#6b9c7f;font-size:11px}
-.guanying-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}
-.guanying-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;min-height:137px;padding:12px;border:1px solid rgba(91,190,132,.58);border-radius:17px;background:linear-gradient(145deg,rgba(248,255,250,.9),rgba(190,241,208,.52) 52%,rgba(220,255,232,.68));backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);box-shadow:0 8px 24px rgba(42,137,82,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(65,160,102,.17);color:#23784b;text-align:center;text-decoration:none;font-size:13px;font-weight:750;line-height:1.35;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,background .24s}
-.guanying-tile:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,1),transparent);pointer-events:none}
-.guanying-tile:after{content:"";position:absolute;z-index:-1;top:-70%;left:-65%;width:38%;height:240%;transform:rotate(23deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),rgba(179,255,207,.28),transparent);filter:blur(5px);animation:greenTileSweep 8s ease-in-out infinite;pointer-events:none}
-.guanying-tile:hover,.guanying-tile:focus-visible{transform:translateY(-5px) scale(1.018);border-color:rgba(57,165,101,.78);box-shadow:0 18px 36px rgba(42,137,82,.19),0 0 0 1px rgba(84,190,125,.22),inset 0 1px 0 rgba(255,255,255,.99);outline:none}
-.guanying-tile:active{transform:translateY(-1px)}
-@keyframes greenTileSweep{0%,18%{left:-65%;opacity:0}35%{opacity:.85}65%,100%{left:130%;opacity:0}}
-@media(max-width:700px){.guanying-section{margin:22px 0 4px;padding:14px 11px;border-radius:18px}.guanying-heading h2{font-size:17px}.guanying-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.guanying-tile{min-height:137px;border-radius:14px;padding:9px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.guanying-tile{transition:none}.guanying-tile:hover,.guanying-tile:focus-visible{transform:none}.guanying-tile:after{animation:none}}
+/* 观影导航卡片：复用 GitHub 平台卡片结构与尺寸，仅切换为绿色液态玻璃 */
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px;margin-top:0}
+.site.directory-site{border-color:rgba(91,190,132,.58);background:linear-gradient(145deg,rgba(248,255,250,.9),rgba(190,241,208,.52) 52%,rgba(220,255,232,.68));box-shadow:0 8px 24px rgba(42,137,82,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(65,160,102,.17)}
+.site.directory-site:before{background:linear-gradient(90deg,transparent,rgba(255,255,255,1),transparent)}
+.site.directory-site .site-head{background:rgba(218,248,228,.48);border-bottom-color:rgba(91,190,132,.25)}
+.site.directory-site .site-name{color:#23784b}
+.site.directory-site:hover,.site.directory-site:focus-visible{border-color:rgba(57,165,101,.78);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(184,239,202,.68));box-shadow:0 18px 36px rgba(42,137,82,.19),0 0 0 1px rgba(84,190,125,.22),inset 0 1px 0 #fff}
+@media(max-width:700px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 </style></head>
 <body><main class="wrap">
 <section class="topbar">
@@ -66,22 +60,39 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 </section>
 <div class="summary" id="summary">正在从 GitHub 同步最新可访问平台…</div>
 <section class="grid" id="platformGrid"></section>
-<section class="guanying-section" aria-label="观影导航在线看补充入口">
-  <div class="guanying-heading"><h2>观影导航 · 在线看</h2><span>独立入口 · 玻璃绿色 · 点击直达平台</span></div>
-  <div class="guanying-grid">
-    <a class="guanying-tile" href="https://movie.qhdaohang.cn/" target="_blank" rel="noopener noreferrer">青禾影视</a>
-    <a class="guanying-tile" href="https://z01.zgtv.online/" target="_blank" rel="noopener noreferrer">追光影视</a>
-    <a class="guanying-tile" href="https://movie.sodanav.com/" target="_blank" rel="noopener noreferrer">影巢Movie</a>
-    <a class="guanying-tile" href="https://cuptgr.com/" target="_blank" rel="noopener noreferrer">茶杯虎</a>
-    <a class="guanying-tile" href="https://www.dushe3.app/" target="_blank" rel="noopener noreferrer">毒舌电影</a>
-    <a class="guanying-tile" href="https://ww88.taiee.xyz/" target="_blank" rel="noopener noreferrer">太乙电影</a>
-    <a class="guanying-tile" href="https://vod.xlys.me/" target="_blank" rel="noopener noreferrer">雪落影视</a>
-    <a class="guanying-tile" href="https://www.nkdvd.com/" target="_blank" rel="noopener noreferrer">耐看点播</a>
-    <a class="guanying-tile" href="https://www.zxzj.run/" target="_blank" rel="noopener noreferrer">在线之家</a>
-    <a class="guanying-tile" href="https://zlys9.top/" target="_blank" rel="noopener noreferrer">真狼影视</a>
-    <a class="guanying-tile" href="https://cn1.ifn.watch/" target="_blank" rel="noopener noreferrer">IFN影视</a>
-  </div>
+<section class="grid directory-grid" id="guanyingGrid" aria-label="观影导航平台">
+    <article class="site directory-site" data-home="https://4k01.pianku.online/" data-href="https://4k01.pianku.online/" tabindex="0" role="link" aria-label="打开片库主页"><div class="site-head"><span class="site-name">片库</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://movie.qhdaohang.cn/" data-href="https://movie.qhdaohang.cn/" tabindex="0" role="link" aria-label="打开青禾影视主页"><div class="site-head"><span class="site-name">青禾影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://z01.zgtv.online/" data-href="https://z01.zgtv.online/" tabindex="0" role="link" aria-label="打开追光影视主页"><div class="site-head"><span class="site-name">追光影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">西瓜TV</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://movie.sodanav.com/" data-href="https://movie.sodanav.com/" tabindex="0" role="link" aria-label="打开影巢movie主页"><div class="site-head"><span class="site-name">影巢movie</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://cuptgr.com/" data-href="https://cuptgr.com/" tabindex="0" role="link" aria-label="打开茶杯虎主页"><div class="site-head"><span class="site-name">茶杯虎</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">番茄酱影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">追影</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">剧踪</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">快点播</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.netflixgc.tv/" data-href="https://www.netflixgc.tv/" tabindex="0" role="link" aria-label="打开奈飞工厂主页"><div class="site-head"><span class="site-name">奈飞工厂</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.dushe3.app/" data-href="https://www.dushe3.app/" tabindex="0" role="link" aria-label="打开毒舌电影主页"><div class="site-head"><span class="site-name">毒舌电影</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">共青春影院</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://ww88.taiee.xyz/" data-href="https://ww88.taiee.xyz/" tabindex="0" role="link" aria-label="打开太乙电影主页"><div class="site-head"><span class="site-name">太乙电影</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">蜜汁影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">4k影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://vod.xlys.me/" data-href="https://vod.xlys.me/" tabindex="0" role="link" aria-label="打开雪落影视主页"><div class="site-head"><span class="site-name">雪落影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.nkdvd.com/" data-href="https://www.nkdvd.com/" tabindex="0" role="link" aria-label="打开耐看点播主页"><div class="site-head"><span class="site-name">耐看点播</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://nosp.com.cn/" data-href="https://nosp.com.cn/" tabindex="0" role="link" aria-label="打开No视频主页"><div class="site-head"><span class="site-name">No视频</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.zxzj.run/" data-href="https://www.zxzj.run/" tabindex="0" role="link" aria-label="打开在线之家主页"><div class="site-head"><span class="site-name">在线之家</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.libvio.app/" data-href="https://www.libvio.app/" tabindex="0" role="link" aria-label="打开LIBVIO主页"><div class="site-head"><span class="site-name">LIBVIO</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://zlys9.top/" data-href="https://zlys9.top/" tabindex="0" role="link" aria-label="打开真狼影视主页"><div class="site-head"><span class="site-name">真狼影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.yonglesp.com/" data-href="https://www.yonglesp.com/" tabindex="0" role="link" aria-label="打开永乐视频主页"><div class="site-head"><span class="site-name">永乐视频</span></div><div class="result empty"></div></article>
+    <article class="site directory-site"><div class="site-head"><span class="site-name">3Q影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://cn1.ifn.watch/" data-href="https://cn1.ifn.watch/" tabindex="0" role="link" aria-label="打开IFN影视主页"><div class="site-head"><span class="site-name">IFN影视</span></div><div class="result empty"></div></article>
 </section>
+<script>
+document.querySelectorAll('.directory-site[data-home]').forEach(card=>{
+  card.addEventListener('click',()=>window.open(card.dataset.home,'_blank','noopener,noreferrer'));
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.open(card.dataset.home,'_blank','noopener,noreferrer')}});
+});
+</script>
 <section class="rank-section" id="dramaRankings" aria-label="电视剧与网络剧热播榜">
   <div class="rank-heading">
     <div><div class="rank-eyebrow">MAOYAN WEB HEAT CHARTS</div><h2>电视剧＋网络剧热播榜</h2><p>猫眼榜单 · 四个平台各20部 · 每天自动更新 · 点击剧名只搜索片名</p></div>
