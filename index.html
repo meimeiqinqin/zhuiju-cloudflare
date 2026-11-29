@@ -184,12 +184,14 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
   position:absolute!important;left:12px!important;right:12px!important;
   top:39px!important;height:24px!important;min-height:0!important;
   padding:0!important;margin:0!important;display:flex!important;
-  align-items:center!important;justify-content:flex-start!important;
-  overflow:visible!important;z-index:5!important;background:transparent!important;
+  align-items:center!important;justify-content:center!important;
+  text-align:center!important;overflow:visible!important;
+  z-index:5!important;background:transparent!important;
 }
 #platformGrid .site .result:not(.empty):not(.loading) a{
   max-width:100%!important;white-space:nowrap!important;
   overflow:hidden!important;text-overflow:ellipsis!important;
+  margin-left:auto!important;margin-right:auto!important;
 }
 @media(max-width:700px){
   #platformGrid .site .result:not(.empty):not(.loading){
@@ -291,7 +293,7 @@ function renderCards(){
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
-    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
+    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${(p.status==='访问受限'||needsLadder(p))?'<span class="ladder-tag">🪜 需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
     grid.appendChild(el);
   }
 }
