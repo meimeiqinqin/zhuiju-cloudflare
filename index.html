@@ -270,14 +270,12 @@ async function syncFromGitHub(){
     if(!resourcesResponse.ok||!availabilityResponse.ok)throw new Error('GitHub data unavailable');
     const [resourcesData,availabilityData]=await Promise.all([resourcesResponse.json(),availabilityResponse.json()]);
     const statusById=new Map((availabilityData.results||[]).map(x=>[x.resource_id,x.status]));
-    const removedNames=new Set(['片库','快点播','奈飞工厂','太乙电影','蜜汁影视','雪落影视','耐看点播','在线之家','真狼影视','永乐视频','3q影视','ifn影视']);
-    const shouldRemoveName=name=>removedNames.has(String(name||'').trim().toLowerCase())||/libvio/i.test(String(name||''));
     const customJisu=sites.find(site=>site.id==='p47'||site.name==='极速追剧');
-    const eligible=(resourcesData.resources||[]).filter(r=>shouldKeepResource(r,statusById.get(r.id))&&!shouldRemoveName(r.name));
+    const eligible=(resourcesData.resources||[]).filter(r=>shouldKeepResource(r,statusById.get(r.id)));
     sites=eligible.map(r=>{
       try{
         const name=r.name||r.id;
-        const home=new URL(/^4k影视$/i.test(name)?'https://www.4kvm.me/':r.url);
+        const home=new URL(r.url);
         if(!/^https?:$/.test(home.protocol))return null;
         const status=statusById.get(r.id)==='reachable'?'可访问':'访问受限';
         return {id:r.id,name,host:home.hostname,home:home.href,desc:r.summary_short||r.summary||'在线影视平台',status};
@@ -288,10 +286,8 @@ async function syncFromGitHub(){
   }catch(error){
     // Offline fallback: keep the last local snapshot's accessible/restricted 4–5-star platforms.
     const threeStarFallbackIds=new Set(['p43','p44','p45','p46']);
-    const removedNames=new Set(['片库','快点播','奈飞工厂','太乙电影','蜜汁影视','雪落影视','耐看点播','在线之家','真狼影视','永乐视频','3q影视','ifn影视']);
-    const shouldRemoveName=name=>removedNames.has(String(name||'').trim().toLowerCase())||/libvio/i.test(String(name||''));
-    sites=sites.filter(site=>(['可访问','访问受限'].includes(site.status)||site.id==='p47')&&!threeStarFallbackIds.has(site.id)&&site.id!=='p27'&&site.id!=='tdgo'&&site.name!=='白嫖者联盟'&&!/tdgo\.shop$/i.test(site.host)&&!shouldRemoveName(site.name)).map(site=>({
-      ...site,host:/^4k影视$/i.test(site.name)?'www.4kvm.me':site.host,home:/^4k影视$/i.test(site.name)?'https://www.4kvm.me/':(site.id==='p32'||site.name==='樱之空')?'https://skr.skr1.cc:666/':`https://${site.host}/`
+    sites=sites.filter(site=>(['可访问','访问受限'].includes(site.status)||site.id==='p47')&&!threeStarFallbackIds.has(site.id)&&site.id!=='p27'&&site.id!=='tdgo'&&site.name!=='白嫖者联盟'&&!/tdgo\.shop$/i.test(site.host)).map(site=>({
+      ...site,home:(site.id==='p32'||site.name==='樱之空')?'https://skr.skr1.cc:666/':`https://${site.host}/`
     }));
     return {synced:false,checkedAt:''};
   }
