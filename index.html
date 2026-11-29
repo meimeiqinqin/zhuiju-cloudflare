@@ -253,8 +253,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
   <a href="#platformGrid">影视平台</a>
   <a href="#dramaRankings">电视剧热播榜</a>
 </nav>
-<div class="summary" id="summary">正在从 GitHub 同步最新可访问平台…</div>
-<div class="directory-heading"><div><h2>影视平台</h2><p>点击卡片直达首页，搜索影片后显示片名入口</p></div></div>
+<div class="summary" id="summary">正在从 GitHub 同步最新数据…</div>
 <section class="grid" id="platformGrid"></section>
 <section class="grid directory-grid" id="guanyingGrid" aria-label="观影导航平台">
     <article class="site" data-home="https://movie.qhdaohang.cn/" data-href="https://movie.qhdaohang.cn/" tabindex="0" role="link" aria-label="打开青禾影视主页"><div class="site-head"><span class="site-name">青禾影视</span></div><p class="site-desc">无广告观影体验，蓝光资源丰富，播放速度快。</p><div class="result empty"></div></article>
@@ -331,8 +330,8 @@ function setResult(id,item){
 }
 async function worker(queue,fn,count=10){let next=0;const runners=Array.from({length:Math.min(count,queue.length)},async()=>{while(next<queue.length){const i=next++;await fn(queue[i],i)}});await Promise.all(runners)}
 async function searchMovies(){
-  const q=queryInput.value.trim();if(!q){summary.textContent='请输入影片名称';queryInput.focus();return}
-  if(!ordered.length){summary.textContent='当前没有已确认可访问的平台';return}
+  const q=queryInput.value.trim();if(!q){queryInput.focus();return}
+  if(!ordered.length)return;
   const run=++activeRun;btn.disabled=true;btn.textContent='搜索中…';
   for(const p of ordered){const box=document.getElementById('result-'+p.id);const card=box.closest('.site');if(card)card.dataset.href=card.dataset.home;if(isAueteSite(p)){box.className='result empty';box.textContent='仅提供主页入口';continue;}box.className='result loading';box.textContent='';}
   let detailFound=0,searchPages=0,finished=0;
@@ -359,9 +358,9 @@ async function searchMovies(){
       }
     }
     finished++;
-    if(run===activeRun)summary.textContent=`正在搜索「${q}」：看看鸭入口已显示；其他平台已检测 ${finished}/${otherSites.length} 个，识别到 ${detailFound} 个详情页、${searchPages} 个站内搜索页`;
+
   },10);
-  if(run===activeRun){summary.textContent=`搜索完成：「${q}」· 看看鸭站内搜索入口已提供；本地双击模式下其他平台搜索需部署到 Cloudflare Pages`;btn.disabled=false;btn.textContent='搜索影片'}
+  if(run===activeRun){btn.disabled=false;btn.textContent='搜索影片'}
 }
 btn.addEventListener('click',searchMovies);
 queryInput.addEventListener('keydown',e=>{if(e.key==='Enter')searchMovies()});
@@ -407,8 +406,8 @@ async function initialize(){
     });
     directoryGrid.remove();
   }
-  const checked=sync.checkedAt?`（检测时间：${new Date(sync.checkedAt).toLocaleString('zh-CN')}）`:'';
-  summary.textContent=`当前显示 ${grid.querySelectorAll('.site').length} 个影视平台（常用平台与导航平台合并展示）${sync.synced?' · 已同步 GitHub 最新数据'+checked:' · GitHub 暂时无法连接，使用本地筛选快照'}`;btn.disabled=false;
+  const checked=sync.checkedAt?' · 更新时间：'+new Date(sync.checkedAt).toLocaleString('zh-CN'):'';
+  summary.textContent=sync.synced?'GitHub 更新：已同步最新数据'+checked:'GitHub 更新：暂时无法连接，当前使用本地数据';btn.disabled=false;
 }
 
 const rankGrid=document.getElementById('rankGrid');
