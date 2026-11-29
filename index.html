@@ -92,10 +92,14 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 }
 @media(prefers-reduced-motion:reduce){.site:hover .site-icon,.site:focus-visible .site-icon{animation:none}}
 
-/* 精准校正：Auete 标题行垂直居中；追光影视与同网格卡片等尺寸 */
-#platformGrid .site[data-id="p23"] .site-head{align-items:center}
-#platformGrid .site[data-home="https://z01.zgtv.online/"]{width:100%;min-width:0;min-height:68px;height:68px;align-self:stretch}
-#platformGrid .site[data-home="https://z01.zgtv.online/"] .site-head{width:100%;height:66px;min-height:66px;align-items:center}
+/* 全部平台卡片统一采用左上角紧凑样式 */
+#platformGrid .site{height:68px;min-height:68px;justify-content:flex-start}
+#platformGrid .site-head{height:66px;min-height:66px;align-items:center!important}
+#platformGrid .site .result.empty{display:none!important}
+@media(max-width:700px){
+ #platformGrid .site{height:62px;min-height:62px}
+ #platformGrid .site-head{height:60px;min-height:60px}
+}
 /* 合并两组平台为同一蓝色卡片网格，所有平台使用站点 favicon */
 #platformGrid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}
 #platformGrid .site-head{justify-content:flex-start;align-items:flex-start}
@@ -196,7 +200,7 @@ function renderCards(){
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
-    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result ${homeOnly?'empty':''}" id="result-${p.id}">${homeOnly?'仅提供主页入口':'&nbsp;'}</div>`;
+    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
     grid.appendChild(el);
   }
 }
