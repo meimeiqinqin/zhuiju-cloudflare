@@ -107,11 +107,11 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 #platformGrid .site-icon{object-fit:contain}
 @media(max-width:700px){#platformGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 
-/* Auete影视：在紧凑小卡片内显示平台简介 */
-.site.auete-card{height:auto!important;min-height:92px!important;overflow:hidden!important}
-.site.auete-card .site-head{height:62px!important;min-height:62px!important;flex:0 0 62px}
-.site.auete-card .site-desc{display:block!important;min-height:0!important;margin:0;padding:0 12px 10px!important;text-align:center;font-size:10px;line-height:1.45;color:#54708f;white-space:normal}
-@media(max-width:700px){.site.auete-card{min-height:86px!important}.site.auete-card .site-head{height:56px!important;min-height:56px!important;flex-basis:56px}.site.auete-card .site-desc{padding:0 8px 8px!important;font-size:9px}}
+/* Auete影视：简介放入原尺寸小卡片，不改变卡片高度 */
+.site.auete-card{height:68px!important;min-height:68px!important;overflow:hidden!important}
+.site.auete-card .site-head{height:40px!important;min-height:40px!important;flex:0 0 40px;padding-top:4px;padding-bottom:2px}
+.site.auete-card .site-desc{display:block!important;min-height:0!important;margin:0;padding:0 5px 5px!important;text-align:center;font-size:9px;line-height:1.25;color:#54708f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.site.auete-card{height:62px!important;min-height:62px!important}.site.auete-card .site-head{height:36px!important;min-height:36px!important;flex-basis:36px;padding-top:3px;padding-bottom:1px}.site.auete-card .site-desc{padding:0 4px 4px!important;font-size:8px}}
 
 /* 全平台取消图标，平台名称居中并在悬停时欢快跳动 */
 .site-icon{display:none!important}
