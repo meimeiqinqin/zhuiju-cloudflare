@@ -279,7 +279,7 @@ async function initialize(){
   }
   applySiteIcons(grid);
   const checked=sync.checkedAt?`（检测时间：${new Date(sync.checkedAt).toLocaleString('zh-CN')}）`:'';
-  summary.textContent=`当前显示 ${ordered.length} 个符合保留规则的平台（4–5星／可访问或访问受限）${sync.synced?' · 已同步 GitHub 最新数据'+checked:' · GitHub 暂时无法连接，使用本地筛选快照'}`;btn.disabled=false;
+  summary.textContent=`当前显示 ${grid.querySelectorAll('.site').length} 个影视平台（常用平台与导航平台合并展示）${sync.synced?' · 已同步 GitHub 最新数据'+checked:' · GitHub 暂时无法连接，使用本地筛选快照'}`;btn.disabled=false;
 }
 
 const rankGrid=document.getElementById('rankGrid');
