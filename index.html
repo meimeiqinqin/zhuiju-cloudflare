@@ -42,6 +42,24 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 @media(max-width:980px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.rank-section{margin:24px 0 4px;padding:15px 12px;border-radius:18px}.rank-heading h2{font-size:19px}.rank-heading p{font-size:11px}.rank-grid{grid-template-columns:1fr;gap:9px}.rank-card{padding:11px 12px}.rank-list li{padding:6px 0}.rank-title{font-size:13px}.rank-refresh{height:35px;padding:0 12px}}
 
+
+/* 导航目录风格：分类入口、栏目标题与站点简介 */
+.category-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px;padding:10px 12px;border:1px solid rgba(255,255,255,.92);border-radius:15px;background:rgba(255,255,255,.48);box-shadow:0 7px 22px rgba(75,94,127,.06)}
+.category-nav a{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;text-decoration:none;color:#55749c;font-size:12px;font-weight:700;background:rgba(225,237,252,.58);border:1px solid rgba(143,177,220,.2);transition:.2s}
+.category-nav a:hover{background:rgba(207,229,255,.9);color:#315b91}
+.directory-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:25px 2px 12px}
+.directory-heading h2{margin:0;color:#2c3d57;font-size:21px;letter-spacing:-.35px}
+.directory-heading p{margin:3px 0 0;color:#8794a7;font-size:11px}
+.site-desc{margin:0;padding:10px 12px 2px;color:#6e7d91;font-size:11px;line-height:1.6;min-height:48px}
+.site .result{min-height:48px;padding:8px 12px}
+.site.directory-site{min-height:0}
+.site.directory-site .site-desc{color:#547662}
+.site.directory-site .result.empty{display:none}
+.site.directory-site .site-head{min-height:42px}
+.directory-site.pending{cursor:default}
+.directory-site.pending:after{content:"首页待核实";position:absolute;right:10px;bottom:9px;font-size:9px;color:#a17b3c;background:rgba(255,244,218,.72);border:1px solid rgba(220,185,112,.3);border-radius:20px;padding:2px 7px}
+@media(max-width:700px){.category-nav{gap:6px;padding:8px;margin-bottom:14px}.category-nav a{padding:6px 10px;font-size:11px}.directory-heading{margin:21px 2px 10px}.directory-heading h2{font-size:18px}.site-desc{padding:8px 9px 2px;font-size:10px;min-height:48px}.site .result{min-height:43px;padding:7px 9px}.directory-site.pending:after{right:7px;bottom:6px}}
+
 /* 观影导航卡片：复用 GitHub 平台卡片结构与尺寸，仅切换为绿色液态玻璃 */
 .directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px;margin-top:28px}
 .site.directory-site{border-color:rgba(91,190,132,.58);background:linear-gradient(145deg,rgba(248,255,250,.9),rgba(190,241,208,.52) 52%,rgba(220,255,232,.68));box-shadow:0 8px 24px rgba(42,137,82,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(65,160,102,.17)}
@@ -58,34 +76,41 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
     <div class="searchrow"><input id="movieQuery" type="search" placeholder="两京十五日" autocomplete="off"><button id="searchBtn">搜索影片</button></div>
   </div>
 </section>
+<nav class="category-nav" aria-label="页面分类">
+  <a href="#platformGrid">常用影视平台</a>
+  <a href="#guanyingGrid">在线影视导航</a>
+  <a href="#dramaRankings">电视剧热播榜</a>
+</nav>
 <div class="summary" id="summary">正在从 GitHub 同步最新可访问平台…</div>
+<div class="directory-heading"><div><h2>常用影视平台</h2><p>点击卡片直达首页，搜索影片后显示片名入口</p></div></div>
 <section class="grid" id="platformGrid"></section>
+<div class="directory-heading"><div><h2>在线影视导航</h2><p>平台简介与首页入口</p></div></div>
 <section class="grid directory-grid" id="guanyingGrid" aria-label="观影导航平台">
-    <article class="site directory-site" data-home="https://4k01.pianku.online/" data-href="https://4k01.pianku.online/" tabindex="0" role="link" aria-label="打开片库主页"><div class="site-head"><span class="site-name">片库</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://movie.qhdaohang.cn/" data-href="https://movie.qhdaohang.cn/" tabindex="0" role="link" aria-label="打开青禾影视主页"><div class="site-head"><span class="site-name">青禾影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://z01.zgtv.online/" data-href="https://z01.zgtv.online/" tabindex="0" role="link" aria-label="打开追光影视主页"><div class="site-head"><span class="site-name">追光影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://by2.xiguatv.xyz/index" data-href="https://by2.xiguatv.xyz/index" tabindex="0" role="link" aria-label="打开西瓜TV主页"><div class="site-head"><span class="site-name">西瓜TV</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.movie1080.xyz/" data-href="https://www.movie1080.xyz/" tabindex="0" role="link" aria-label="打开影巢movie主页"><div class="site-head"><span class="site-name">影巢movie</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://cuptgr.com/" data-href="https://cuptgr.com/" tabindex="0" role="link" aria-label="打开茶杯虎主页"><div class="site-head"><span class="site-name">茶杯虎</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="http://fanqe.cc/" data-href="http://fanqe.cc/" tabindex="0" role="link" aria-label="打开番茄酱影视主页"><div class="site-head"><span class="site-name">番茄酱影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://zhuiying3.cc/" data-href="https://zhuiying3.cc/" tabindex="0" role="link" aria-label="打开追影主页"><div class="site-head"><span class="site-name">追影</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.juzong01.me/" data-href="https://www.juzong01.me/" tabindex="0" role="link" aria-label="打开剧踪主页"><div class="site-head"><span class="site-name">剧踪</span></div><div class="result empty"></div></article>
-    <article class="site directory-site"><div class="site-head"><span class="site-name">快点播</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://netflixgc.net/" data-href="https://netflixgc.net/" tabindex="0" role="link" aria-label="打开奈飞工厂主页"><div class="site-head"><span class="site-name">奈飞工厂</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.dushe3.app/" data-href="https://www.dushe3.app/" tabindex="0" role="link" aria-label="打开毒舌电影主页"><div class="site-head"><span class="site-name">毒舌电影</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://gqc.ink/" data-href="https://gqc.ink/" tabindex="0" role="link" aria-label="打开共青春影院主页"><div class="site-head"><span class="site-name">共青春影院</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://ww98.taiee.xyz/" data-href="https://ww98.taiee.xyz/" tabindex="0" role="link" aria-label="打开太乙电影主页"><div class="site-head"><span class="site-name">太乙电影</span></div><div class="result empty"></div></article>
-    <article class="site directory-site"><div class="site-head"><span class="site-name">蜜汁影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.4kvm.top/" data-href="https://www.4kvm.top/" tabindex="0" role="link" aria-label="打开4k影视主页"><div class="site-head"><span class="site-name">4k影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://xl02.com.de/" data-href="https://xl02.com.de/" tabindex="0" role="link" aria-label="打开雪落影视主页"><div class="site-head"><span class="site-name">雪落影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.nkdvd.com/" data-href="https://www.nkdvd.com/" tabindex="0" role="link" aria-label="打开耐看点播主页"><div class="site-head"><span class="site-name">耐看点播</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://novipnoad.net/" data-href="https://novipnoad.net/" tabindex="0" role="link" aria-label="打开No视频主页"><div class="site-head"><span class="site-name">No视频</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.zxzjhd.com/" data-href="https://www.zxzjhd.com/" tabindex="0" role="link" aria-label="打开在线之家主页"><div class="site-head"><span class="site-name">在线之家</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://www.libvio.run/" data-href="https://www.libvio.run/" tabindex="0" role="link" aria-label="打开LIBVIO主页"><div class="site-head"><span class="site-name">LIBVIO</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://zlys9.top/" data-href="https://zlys9.top/" tabindex="0" role="link" aria-label="打开真狼影视主页"><div class="site-head"><span class="site-name">真狼影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://d.lsp.la/" data-href="https://d.lsp.la/" tabindex="0" role="link" aria-label="打开永乐视频主页"><div class="site-head"><span class="site-name">永乐视频</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://qqqys.com/" data-href="https://qqqys.com/" tabindex="0" role="link" aria-label="打开3Q影视主页"><div class="site-head"><span class="site-name">3Q影视</span></div><div class="result empty"></div></article>
-    <article class="site directory-site" data-home="https://cn1.ifn.watch/" data-href="https://cn1.ifn.watch/" tabindex="0" role="link" aria-label="打开IFN影视主页"><div class="site-head"><span class="site-name">IFN影视</span></div><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://4k01.pianku.online/" data-href="https://4k01.pianku.online/" tabindex="0" role="link" aria-label="打开片库主页"><div class="site-head"><span class="site-name">片库</span></div><p class="site-desc">聚合网盘、磁力与在线播放资源，可检索影视剧、动漫和综艺。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://movie.qhdaohang.cn/" data-href="https://movie.qhdaohang.cn/" tabindex="0" role="link" aria-label="打开青禾影视主页"><div class="site-head"><span class="site-name">青禾影视</span></div><p class="site-desc">无广告观影体验，蓝光资源丰富，播放速度快。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://z01.zgtv.online/" data-href="https://z01.zgtv.online/" tabindex="0" role="link" aria-label="打开追光影视主页"><div class="site-head"><span class="site-name">追光影视</span></div><p class="site-desc">提供电影、电视剧、综艺与动漫在线播放资源。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://by2.xiguatv.xyz/index" data-href="https://by2.xiguatv.xyz/index" tabindex="0" role="link" aria-label="打开西瓜TV主页"><div class="site-head"><span class="site-name">西瓜TV</span></div><p class="site-desc">全网热播影视剧在线观看入口。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.movie1080.xyz/" data-href="https://www.movie1080.xyz/" tabindex="0" role="link" aria-label="打开影巢movie主页"><div class="site-head"><span class="site-name">影巢movie</span></div><p class="site-desc">主打高清影视资源，提供国内线路与在线播放。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://cuptgr.com/" data-href="https://cuptgr.com/" tabindex="0" role="link" aria-label="打开茶杯虎主页"><div class="site-head"><span class="site-name">茶杯虎</span></div><p class="site-desc">电影、连续剧、综艺和动漫资源导航，分类清晰。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="http://fanqe.cc/" data-href="http://fanqe.cc/" tabindex="0" role="link" aria-label="打开番茄酱影视主页"><div class="site-head"><span class="site-name">番茄酱影视</span></div><p class="site-desc">提供在线电影、剧集与动漫资源，主打纯净观影。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://zhuiying3.cc/" data-href="https://zhuiying3.cc/" tabindex="0" role="link" aria-label="打开追影主页"><div class="site-head"><span class="site-name">追影</span></div><p class="site-desc">蓝光高清影视在线播放，覆盖电影、剧集、动漫、综艺和短剧。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.juzong01.me/" data-href="https://www.juzong01.me/" tabindex="0" role="link" aria-label="打开剧踪主页"><div class="site-head"><span class="site-name">剧踪</span></div><p class="site-desc">影视剧集信息追踪与导航。</p><div class="result empty"></div></article>
+    <article class="site directory-site pending"><div class="site-head"><span class="site-name">快点播</span></div><p class="site-desc">专注海外影视剧内容的在线观看平台。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://netflixgc.net/" data-href="https://netflixgc.net/" tabindex="0" role="link" aria-label="打开奈飞工厂主页"><div class="site-head"><span class="site-name">奈飞工厂</span></div><p class="site-desc">Netflix及海外影视剧在线观看入口。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.dushe3.app/" data-href="https://www.dushe3.app/" tabindex="0" role="link" aria-label="打开毒舌电影主页"><div class="site-head"><span class="site-name">毒舌电影</span></div><p class="site-desc">提供高清电影与电视剧资源。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://gqc.ink/" data-href="https://gqc.ink/" tabindex="0" role="link" aria-label="打开共青春影院主页"><div class="site-head"><span class="site-name">共青春影院</span></div><p class="site-desc">综合影视剧在线观看平台。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://ww98.taiee.xyz/" data-href="https://ww98.taiee.xyz/" tabindex="0" role="link" aria-label="打开太乙电影主页"><div class="site-head"><span class="site-name">太乙电影</span></div><p class="site-desc">提供免费、高清影视资源。</p><div class="result empty"></div></article>
+    <article class="site directory-site pending"><div class="site-head"><span class="site-name">蜜汁影视</span></div><p class="site-desc">影视剧集资源导航，具体内容以平台实际页面为准。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.4kvm.top/" data-href="https://www.4kvm.top/" tabindex="0" role="link" aria-label="打开4k影视主页"><div class="site-head"><span class="site-name">4k影视</span></div><p class="site-desc">主打4K影视资源，部分内容可能存在付费限制。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://xl02.com.de/" data-href="https://xl02.com.de/" tabindex="0" role="link" aria-label="打开雪落影视主页"><div class="site-head"><span class="site-name">雪落影视</span></div><p class="site-desc">综合型影视站，电影、剧集等内容较丰富。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.nkdvd.com/" data-href="https://www.nkdvd.com/" tabindex="0" role="link" aria-label="打开耐看点播主页"><div class="site-head"><span class="site-name">耐看点播</span></div><p class="site-desc">主打高清播放与蓝光画质，线路持续更新。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://novipnoad.net/" data-href="https://novipnoad.net/" tabindex="0" role="link" aria-label="打开No视频主页"><div class="site-head"><span class="site-name">No视频</span></div><p class="site-desc">以海外影视剧资源为主，提供便捷追剧入口。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.zxzjhd.com/" data-href="https://www.zxzjhd.com/" tabindex="0" role="link" aria-label="打开在线之家主页"><div class="site-head"><span class="site-name">在线之家</span></div><p class="site-desc">海外热门影视剧在线观看，主打高清播放。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://www.libvio.run/" data-href="https://www.libvio.run/" tabindex="0" role="link" aria-label="打开LIBVIO主页"><div class="site-head"><span class="site-name">LIBVIO</span></div><p class="site-desc">侧重海外电影与剧集，提供高清在线播放。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://zlys9.top/" data-href="https://zlys9.top/" tabindex="0" role="link" aria-label="打开真狼影视主页"><div class="site-head"><span class="site-name">真狼影视</span></div><p class="site-desc">提供热门电影、电视剧等影视资源。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://d.lsp.la/" data-href="https://d.lsp.la/" tabindex="0" role="link" aria-label="打开永乐视频主页"><div class="site-head"><span class="site-name">永乐视频</span></div><p class="site-desc">提供电影、电视剧等4K影视内容。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://qqqys.com/" data-href="https://qqqys.com/" tabindex="0" role="link" aria-label="打开3Q影视主页"><div class="site-head"><span class="site-name">3Q影视</span></div><p class="site-desc">主打高清播放，影视资源覆盖较广。</p><div class="result empty"></div></article>
+    <article class="site directory-site" data-home="https://cn1.ifn.watch/" data-href="https://cn1.ifn.watch/" tabindex="0" role="link" aria-label="打开IFN影视主页"><div class="site-head"><span class="site-name">IFN影视</span></div><p class="site-desc">提供4K画质影视内容，部分功能有登录或积分限制。</p><div class="result empty"></div></article>
 </section>
 <script>
 document.querySelectorAll('.directory-site[data-home]').forEach(card=>{
@@ -124,7 +149,7 @@ function renderCards(){
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
-    el.innerHTML=`<div class="site-head"><span class="site-name">${esc(p.name)}</span><span class="status-group">${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}<span class="status ${statusClass(p.status)}">${esc(p.status)}</span></span></div><div class="result ${homeOnly?'empty':''}" id="result-${p.id}">${homeOnly?'仅提供主页入口':'&nbsp;'}</div>`;
+    el.innerHTML=`<div class="site-head"><span class="site-name">${esc(p.name)}</span><span class="status-group">${needsLadder(p)?'<span class="ladder-tag">需要梯子</span>':''}<span class="status ${statusClass(p.status)}">${esc(p.status)}</span></span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result ${homeOnly?'empty':''}" id="result-${p.id}">${homeOnly?'仅提供主页入口':'&nbsp;'}</div>`;
     grid.appendChild(el);
   }
 }
