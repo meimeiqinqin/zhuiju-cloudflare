@@ -122,7 +122,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 <div class="directory-heading"><div><h2>影视平台</h2><p>点击卡片直达首页，搜索影片后显示片名入口</p></div></div>
 <section class="grid" id="platformGrid"></section>
 <section class="grid directory-grid" id="guanyingGrid" aria-label="观影导航平台">
-    <article class="site" data-home="https://4k01.pianku.online/" data-href="https://4k01.pianku.online/" tabindex="0" role="link" aria-label="打开片库主页"><div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">片库</span></div><p class="site-desc">聚合网盘、磁力与在线播放资源，可检索影视剧、动漫和综艺。</p><div class="result empty"></div></article>
+    <article class="site" data-home="https://4k01.pianku.online/" data-href="https://4k01.pianku.online/" tabindex="0" role="link" aria-label="打开片库主页"><div class="site-head"><img class="site-icon" alt="" loading="eager"><span class="site-name">片库</span></div><p class="site-desc">聚合网盘、磁力与在线播放资源，可检索影视剧、动漫和综艺。</p><div class="result empty"></div></article>
     <article class="site" data-home="https://movie.qhdaohang.cn/" data-href="https://movie.qhdaohang.cn/" tabindex="0" role="link" aria-label="打开青禾影视主页"><div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">青禾影视</span></div><p class="site-desc">无广告观影体验，蓝光资源丰富，播放速度快。</p><div class="result empty"></div></article>
     <article class="site" data-home="https://z01.zgtv.online/" data-href="https://z01.zgtv.online/" tabindex="0" role="link" aria-label="打开追光影视主页"><div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">追光影视</span></div><p class="site-desc">提供电影、电视剧、综艺与动漫在线播放资源。</p><div class="result empty"></div></article>
     <article class="site" data-home="https://by2.xiguatv.xyz/index" data-href="https://by2.xiguatv.xyz/index" tabindex="0" role="link" aria-label="打开西瓜TV主页"><div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">西瓜TV</span></div><p class="site-desc">全网热播影视剧在线观看入口。</p><div class="result empty"></div></article>
@@ -241,13 +241,13 @@ function applySiteIcons(root=document){
       const origin=siteUrl.origin;
       const host=siteUrl.hostname;
       // 优先读取平台自己提供的图标文件，再用公共 favicon 索引兜底。
+      // 页面打开时立即加载图标，避免 lazy loading 等待卡片进入视口。
+      img.loading='eager';
+      img.decoding='async';
+      img.fetchPriority='high';
       const candidates=[
-        new URL('/favicon.ico',origin).href,
-        new URL('/favicon.png',origin).href,
-        new URL('/favicon.svg',origin).href,
-        new URL('/apple-touch-icon.png',origin).href,
-        new URL('/apple-touch-icon-precomposed.png',origin).href,
-        'https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=128'
+        'https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=128',
+        new URL('/favicon.ico',origin).href
       ];
       img.alt=(card.querySelector('.site-name')?.textContent||'')+' 图标';
       img.style.visibility='visible';
