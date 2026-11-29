@@ -245,9 +245,11 @@ function applySiteIcons(root=document){
       img.loading='eager';
       img.decoding='async';
       img.fetchPriority='high';
+      // 不使用 Google 通用 favicon 兜底：部分站点会返回地球占位图。
+      // 先取站点自己的 favicon，失败后尝试站点自己的 Apple Touch 图标。
       const candidates=[
-        'https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=128',
-        new URL('/favicon.ico',origin).href
+        new URL('/favicon.ico',origin).href,
+        new URL('/apple-touch-icon.png',origin).href
       ];
       img.alt=(card.querySelector('.site-name')?.textContent||'')+' 图标';
       img.style.visibility='visible';
