@@ -76,7 +76,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 .site .result{min-height:0;padding:0 10px 9px;align-items:center}
 .site .result.empty{display:none!important}
 .site .result a{font-size:11px;padding:2px 7px}
-.site:hover .site-icon,.site:focus-visible .site-icon{animation:siteIconHop .52s cubic-bezier(.28,.84,.42,1.25)}
+.site:hover .site-icon,.site:focus-visible .site-icon{animation:siteIconHop 1.2s cubic-bezier(.28,.84,.42,1.15)}
 @keyframes siteIconHop{0%,100%{transform:translateY(0) rotate(0) scale(1)}12%{transform:translateY(-23px) rotate(-16deg) scale(1.18)}25%{transform:translateY(2px) rotate(12deg) scale(.92,1.08)}39%{transform:translateY(-16px) rotate(-11deg) scale(1.13)}53%{transform:translateY(1px) rotate(9deg) scale(.95,1.06)}68%{transform:translateY(-10px) rotate(-7deg) scale(1.08)}82%{transform:translateY(2px) rotate(4deg) scale(.98,1.03)}}
 .site.directory-site.pending:after{right:8px;bottom:5px;font-size:8px;padding:1px 5px}
 @media(max-width:700px){
@@ -194,10 +194,32 @@ function applySiteIcons(root=document){
     if(!img)return;
     const home=card.dataset.home||card.dataset.href;
     try{
-      const host=new URL(home,location.href).hostname;
-      img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=64';
+      const siteUrl=new URL(home,location.href);
+      const origin=siteUrl.origin;
+      const host=siteUrl.hostname;
+      // 优先读取平台自己提供的图标文件，再用公共 favicon 索引兜底。
+      const candidates=[
+        new URL('/favicon.ico',origin).href,
+        new URL('/favicon.png',origin).href,
+        new URL('/favicon.svg',origin).href,
+        new URL('/apple-touch-icon.png',origin).href,
+        new URL('/apple-touch-icon-precomposed.png',origin).href,
+        'https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=128'
+      ];
       img.alt=(card.querySelector('.site-name')?.textContent||'')+' 图标';
-      img.onerror=()=>{img.style.visibility='hidden'};
+      img.style.visibility='visible';
+      img.dataset.iconIndex='0';
+      img.onerror=()=>{
+        const next=Number(img.dataset.iconIndex||0)+1;
+        if(next<candidates.length){
+          img.dataset.iconIndex=String(next);
+          img.src=candidates[next];
+        }else{
+          img.onerror=null;
+          img.style.visibility='hidden';
+        }
+      };
+      img.src=candidates[0];
     }catch{img.style.visibility='hidden'}
   });
 }
