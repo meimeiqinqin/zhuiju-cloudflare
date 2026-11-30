@@ -276,12 +276,16 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
   background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,164,178,.72))!important;
   box-shadow:0 18px 36px rgba(190,55,75,.22),0 0 0 1px rgba(205,83,101,.24),inset 0 1px 0 #fff!important;
 }
-#platformGrid .site.rank-shortcut-card .site-head{height:66px!important;min-height:66px!important;justify-content:flex-start!important;align-items:center!important;padding:10px 12px!important}
+#platformGrid .site.rank-shortcut-card .site-head{height:auto!important;min-height:0!important;justify-content:flex-start!important;align-items:center!important;padding:5px 12px 0!important;gap:3px!important}
 #platformGrid .site.rank-shortcut-card .site-name{color:#a92f46!important;font-size:13px!important;font-weight:850!important}
+#platformGrid .site.rank-shortcut-card .rank-shortcut-tag{margin-left:auto;color:#a94759;font-size:9px;font-weight:750;white-space:nowrap}
+#platformGrid .site.rank-shortcut-card .site-desc{min-height:0!important;padding:2px 12px 5px!important;color:#9a5b67!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){
  #platformGrid .site.rank-shortcut-card{height:62px!important;min-height:62px!important;max-height:62px!important}
- #platformGrid .site.rank-shortcut-card .site-head{height:60px!important;min-height:60px!important;padding:8px 9px!important}
+ #platformGrid .site.rank-shortcut-card .site-head{padding:5px 9px 0!important;gap:2px!important}
  #platformGrid .site.rank-shortcut-card .site-name{font-size:11px!important}
+ #platformGrid .site.rank-shortcut-card .rank-shortcut-tag{font-size:8px}
+ #platformGrid .site.rank-shortcut-card .site-desc{padding:2px 9px 5px!important;font-size:9px!important}
 }
 </style></head>
 <body><main class="wrap">
@@ -477,7 +481,7 @@ async function initialize(){
     const rankCard=document.createElement('article');
     rankCard.className='site rank-shortcut-card';rankCard.tabIndex=0;rankCard.setAttribute('role','link');
     rankCard.setAttribute('aria-label','打开剧集分区排行榜');
-    rankCard.innerHTML='<div class="site-head"><span class="site-name">剧集分区排行榜</span></div>';
+    rankCard.innerHTML='<div class="site-head rank-shortcut-head"><span class="site-name">剧集分区排行榜</span><span class="rank-shortcut-tag">分地区 · 分类</span></div><p class="site-desc rank-shortcut-desc">国产、港剧、韩剧、日剧、美剧等分类榜单</p>';
     const openRank=()=>window.open('https://www.kanpp.tv/rank/tv','_blank','noopener,noreferrer');
     rankCard.addEventListener('click',openRank);
     rankCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRank();}});
