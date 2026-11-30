@@ -260,6 +260,29 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 .chart-card small{font-size:10px;line-height:1.45;color:#668372}
 .chart-hub-note{margin:11px 2px 0;color:#829287;font-size:9px;line-height:1.6}
 @media(max-width:700px){.chart-hub{margin:22px 0 6px;padding:14px;border-radius:18px}.chart-hub-heading h2{font-size:17px}.chart-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chart-card{min-height:76px;padding:9px 10px}.chart-card strong{font-size:12px}.chart-card small{font-size:9px}.chart-tag{font-size:8px}.chart-hub-note{font-size:9px}}
+
+/* 看片片剧集分区排行榜：置于多多影视旁，沿用平台卡片尺寸的红色液态玻璃 */
+#platformGrid .site.rank-shortcut-card{
+  height:68px!important;min-height:68px!important;max-height:68px!important;
+  border:1px solid rgba(220,83,100,.58)!important;
+  background:linear-gradient(135deg,rgba(255,250,251,.92),rgba(255,190,199,.58) 52%,rgba(255,224,228,.72))!important;
+  box-shadow:0 8px 24px rgba(190,55,75,.13),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(190,55,75,.16)!important;
+  cursor:pointer;
+}
+#platformGrid .site.rank-shortcut-card:before{background:linear-gradient(90deg,transparent,rgba(255,255,255,1),rgba(255,190,199,.9),transparent)}
+#platformGrid .site.rank-shortcut-card:hover,
+#platformGrid .site.rank-shortcut-card:focus-visible{
+  border-color:rgba(205,53,75,.86)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,164,178,.72))!important;
+  box-shadow:0 18px 36px rgba(190,55,75,.22),0 0 0 1px rgba(205,83,101,.24),inset 0 1px 0 #fff!important;
+}
+#platformGrid .site.rank-shortcut-card .site-head{height:66px!important;min-height:66px!important;justify-content:flex-start!important;align-items:center!important;padding:10px 12px!important}
+#platformGrid .site.rank-shortcut-card .site-name{color:#a92f46!important;font-size:13px!important;font-weight:850!important}
+@media(max-width:700px){
+ #platformGrid .site.rank-shortcut-card{height:62px!important;min-height:62px!important;max-height:62px!important}
+ #platformGrid .site.rank-shortcut-card .site-head{height:60px!important;min-height:60px!important;padding:8px 9px!important}
+ #platformGrid .site.rank-shortcut-card .site-name{font-size:11px!important}
+}
 </style></head>
 <body><main class="wrap">
 <section class="topbar">
@@ -311,7 +334,6 @@ document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
     <a class="chart-card" href="https://piaofang.maoyan.com/web-heat" target="_blank" rel="noopener noreferrer"><span class="chart-tag">华语 · 实时热度</span><strong>猫眼全网热度榜</strong><small>观察全网剧集热度，并可按视频平台筛选</small></a>
     <a class="chart-card" href="https://weibo.com/vlink" target="_blank" rel="noopener noreferrer"><span class="chart-tag">华语 · 播放指数</span><strong>Vlinkage剧集播放指数</strong><small>专业数据机构发布的电视剧、网剧播放指数</small></a>
     <a class="chart-card" href="https://m.tvmao.com/bangdan/hot" target="_blank" rel="noopener noreferrer"><span class="chart-tag">华语 · 搜索热度</span><strong>电视猫电视剧热度榜</strong><small>综合想看、评分、浏览和评论等指标</small></a>
-    <a class="chart-card" href="https://www.kanpp.tv/rank/tv" target="_blank" rel="noopener noreferrer"><span class="chart-tag">分地区 · 分类</span><strong>剧集分区排行榜</strong><small>国产、港剧、韩剧、日剧、美剧等分类榜单</small></a>
     <a class="chart-card" href="https://www.imdb.com/chart/toptv/" target="_blank" rel="noopener noreferrer"><span class="chart-tag">全球 · 长青经典</span><strong>IMDb Top 250剧集</strong><small>全球用户高评分剧集，适合找经典与高分神剧</small></a>
     <a class="chart-card" href="https://www.imdb.com/chart/tvmeter/" target="_blank" rel="noopener noreferrer"><span class="chart-tag">全球 · 当下热门</span><strong>IMDb热门剧集</strong><small>看近期关注度上升的剧，不只看评分高低</small></a>
     <a class="chart-card" href="https://www.rottentomatoes.com/browse/tv_series_browse" target="_blank" rel="noopener noreferrer"><span class="chart-tag">欧美 · 媒体评价</span><strong>Rotten Tomatoes剧集榜</strong><small>影评人Tomatometer与观众评分并列参考</small></a>
@@ -449,6 +471,18 @@ async function initialize(){
   const sync=await syncFromGitHub();
   ordered=sites.map((site,index)=>({...site,index})).sort((a,b)=>Number(isAueteSite(a))-Number(isAueteSite(b))||a.index-b.index);
   renderCards();
+  // 将剧集分区排行榜作为独立红色入口卡片，紧跟多多影视，不计入 GitHub 同步平台数。
+  const duoduoCard=grid.querySelector('[data-id="duoduo-yingshi"]');
+  if(duoduoCard){
+    const rankCard=document.createElement('article');
+    rankCard.className='site rank-shortcut-card';rankCard.tabIndex=0;rankCard.setAttribute('role','link');
+    rankCard.setAttribute('aria-label','打开剧集分区排行榜');
+    rankCard.innerHTML='<div class="site-head"><span class="site-name">剧集分区排行榜</span></div>';
+    const openRank=()=>window.open('https://www.kanpp.tv/rank/tv','_blank','noopener,noreferrer');
+    rankCard.addEventListener('click',openRank);
+    rankCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRank();}});
+    duoduoCard.after(rankCard);
+  }
   const directoryGrid=document.getElementById('guanyingGrid');
   if(directoryGrid){
     Array.from(directoryGrid.children).forEach(card=>{
