@@ -90,7 +90,6 @@ function isProtectedSite(id, host) {
 // Site-specific route families for the remaining reachable platforms. The homepage GET form
 // is attempted first; these are fallback patterns, not assumed-success links.
 const SITE_SEARCH_ROUTES = {
-  'duoduo-yingshi': (e) => [`/vodsearch/${e}----------.html`,`/index.php/vod/search.html?wd=${e}`,`/vodsearch/${e}.html`,`/search?wd=${e}`],
   'sotvla': (e) => [`/search.php?q=${e}`],
   'ai-movie': (e) => [`/vodsearch/${e}----------.html`,`/search?wd=${e}`,`/search?keyword=${e}`],
   'auete-video': (e) => [`/vodsearch/${e}----------.html`,`/vodsearch/${e}.html`,`/index.php/vod/search.html?wd=${e}`,`/search?wd=${e}`],
@@ -189,6 +188,14 @@ export async function onRequest(context) {
   // server-side request can be redirected or served a homepage by anti-bot logic.
   if(id==='sotvla'||id==='p42'||host.toLowerCase()==='www.sotvla.cc'){
     const resultUrl=new URL('/search.php',origin);
+    resultUrl.searchParams.set('q',q);
+    return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
+  }
+
+  // 多多影视的真实搜索地址已由用户在站内搜索确认：/search?q=关键词。
+  // 直接把这个地址交给浏览器打开，避免服务端探测时被重定向到主页。
+  if(id==='duoduo-yingshi'){
+    const resultUrl=new URL('/search',origin);
     resultUrl.searchParams.set('q',q);
     return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
   }
