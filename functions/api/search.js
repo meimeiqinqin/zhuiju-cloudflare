@@ -90,7 +90,7 @@ function isProtectedSite(id, host) {
 // Site-specific route families for the remaining reachable platforms. The homepage GET form
 // is attempted first; these are fallback patterns, not assumed-success links.
 const SITE_SEARCH_ROUTES = {
-  'duoduo-yingshi': (e) => [`/vodsearch.html?wd=${e}`,`/vodsearch.html?keyword=${e}`,`/search?wd=${e}`],
+  'duoduo-yingshi': (e) => [`/vodsearch/${e}----------.html`,`/index.php/vod/search.html?wd=${e}`,`/vodsearch/${e}.html`,`/search?wd=${e}`],
   'sotvla': (e) => [`/search.php?q=${e}`],
   'ai-movie': (e) => [`/vodsearch/${e}----------.html`,`/search?wd=${e}`,`/search?keyword=${e}`],
   'auete-video': (e) => [`/vodsearch/${e}----------.html`,`/vodsearch/${e}.html`,`/index.php/vod/search.html?wd=${e}`,`/search?wd=${e}`],
@@ -236,7 +236,7 @@ export async function onRequest(context) {
   // route. Send the exact form destination to the user's browser directly. Do not
   // server-fetch it first: some sites redirect server requests to their homepage or
   // block server-side requests while the same URL works in a normal browser.
-  if(discoveredUrl && !isProtectedSite(id, host)) {
+  if(discoveredUrl && id!=='duoduo-yingshi' && !isProtectedSite(id, host)) {
     try {
       const formUrl = new URL(discoveredUrl);
       if (sameSiteHost(formUrl.hostname, host) && isUsableSearchPage(formUrl.href, true)) {
@@ -246,7 +246,7 @@ export async function onRequest(context) {
   }
 
   const targets=[];
-  if(discoveredUrl)targets.push({url:discoveredUrl,form:true});
+  if(discoveredUrl && id!=='duoduo-yingshi')targets.push({url:discoveredUrl,form:true});
   for(const path of paths){
     try{const u=new URL(path,origin);if(!targets.some(x=>x.url===u.href))targets.push({url:u.href,form:false});}catch{}
   }
