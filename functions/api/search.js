@@ -90,6 +90,7 @@ function isProtectedSite(id, host) {
 // Site-specific route families for the remaining reachable platforms. The homepage GET form
 // is attempted first; these are fallback patterns, not assumed-success links.
 const SITE_SEARCH_ROUTES = {
+  'duoduo-yingshi': (e) => [`/vodsearch.html?wd=${e}`,`/vodsearch.html?keyword=${e}`,`/search?wd=${e}`],
   'sotvla': (e) => [`/search.php?q=${e}`],
   'ai-movie': (e) => [`/vodsearch/${e}----------.html`,`/search?wd=${e}`,`/search?keyword=${e}`],
   'auete-video': (e) => [`/vodsearch/${e}----------.html`,`/vodsearch/${e}.html`,`/index.php/vod/search.html?wd=${e}`,`/search?wd=${e}`],
