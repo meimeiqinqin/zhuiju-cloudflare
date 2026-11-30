@@ -22,17 +22,16 @@ function textOf(html = '') {
     .replace(/\s+/g, ' ')).trim();
 }
 function extractSections(html) {
-  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
+  // Each actual chart title is a heading containing 榜. Ignore the smaller
+  // headings used for rank numbers and update schedules inside each chart.
+  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)]
+    .map(match => ({ match, name: textOf(match[2]) }))
+    .filter(item => /榜/.test(item.name));
   const sections = [];
   for (let i = 0; i < headings.length; i++) {
-    const heading = headings[i];
-    const name = textOf(heading[2]);
-    if (!/榜/.test(name)) continue;
-    const level = Number(heading[1]);
-    let end = html.length;
-    for (let j = i + 1; j < headings.length; j++) {
-      if (Number(headings[j][1]) <= level) { end = headings[j].index; break; }
-    }
+    const heading = headings[i].match;
+    const name = headings[i].name;
+    const end = i + 1 < headings.length ? headings[i + 1].match.index : html.length;
     const block = html.slice(heading.index + heading[0].length, end);
     const items = [];
     const seen = new Set();
