@@ -417,7 +417,7 @@ async function searchMovies(){
   const q=queryInput.value.trim();if(!q){queryInput.focus();return}
   if(!ordered.length)return;
   const run=++activeRun;btn.disabled=true;btn.textContent='搜索中…';
-  for(const p of ordered){const box=document.getElementById('result-'+p.id);const card=box.closest('.site');if(card)card.dataset.href=card.dataset.home;if(isAueteSite(p)){box.className='result empty';box.textContent='仅提供主页入口';continue;}box.className='result loading';box.textContent='';}
+  for(const p of ordered){const box=document.getElementById('result-'+p.id);const card=box.closest('.site');if(card)card.dataset.href=card.dataset.home;box.className='result loading';box.textContent='';}
   let detailFound=0,searchPages=0,finished=0;
   // 看看鸭沿用已确认可用的前端直达搜索页，不依赖后端函数。
   const kankanya=ordered.find(p=>p.id==='p01'||p.id==='kankanya'||p.host==='www.kankanya.me');
@@ -497,6 +497,13 @@ async function searchMovies(){
   if(chuangxiang){
     const searchUrl='https://cxys1.top/search?search='+encodeURIComponent(q)+'&current=1';
     setResult(chuangxiang.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  // Auete影视的真实搜索页由用户确认；该站搜索词通过表单提交，结果页 URL 本身不含关键词。
+  const auete=ordered.find(p=>isAueteSite(p));
+  if(auete){
+    const searchUrl='https://www.aeete.com/search.php?scheckAC=check&page=&searchtype=&order=&tid=&area=&year=&letter=&yuyan=&state=&money=&ver=&jq=';
+    setResult(auete.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
   const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&p!==douhua&&p!==xigua&&p!==chuangxiang&&!isAueteSite(p));
