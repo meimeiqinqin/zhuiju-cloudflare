@@ -485,7 +485,14 @@ async function searchMovies(){
     setResult(douhua.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&p!==douhua&&!isAueteSite(p));
+  // 西瓜影视的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const xigua=ordered.find(p=>/西瓜影视/.test(String(p.name||''))||/kanmovie\.com\.cn/i.test(String(p.host||''))||String(p.id||'')==='xigua');
+  if(xigua){
+    const searchUrl='https://www.kanmovie.com.cn/search?q='+encodeURIComponent(q);
+    setResult(xigua.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&p!==douhua&&p!==xigua&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
