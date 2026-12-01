@@ -426,7 +426,17 @@ async function searchMovies(){
     setResult(kankanya.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&!isAueteSite(p));
+  // 电影人生的返回页由用户亲自确认，前端直接设置盖章和跳转，避免后端探测失败。
+  const dyrs=ordered.find(p=>p.id==='dyrs'||p.id==='p24'||String(p.host||'').toLowerCase()==='dyrs.tv');
+  if(dyrs){
+    const searchUrl=new URL('https://viprs4.cc/s.html');
+    searchUrl.searchParams.set('attack_key','110');
+    searchUrl.searchParams.set('name',q);
+    searchUrl.searchParams.set('sion_id','6b0f54c4ca119aaf864a3fff');
+    setResult(dyrs.id,{title:q,url:searchUrl.href,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
