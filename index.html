@@ -287,6 +287,13 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
  #platformGrid .site.rank-shortcut-card .rank-shortcut-tag{font-size:8px}
  #platformGrid .site.rank-shortcut-card .site-desc{padding:2px 9px 5px!important;font-size:9px!important}
 }
+/* 新增平台提示：小巧红色角标，不改变卡片尺寸 */
+#platformGrid .site .new-platform-tag{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  margin-left:4px;padding:1px 4px;border-radius:3px;
+  color:#fff;background:#e45b65;font-size:8px;font-weight:800;line-height:1.25;
+  letter-spacing:0;vertical-align:middle;box-shadow:0 1px 3px rgba(190,55,65,.18)
+}
 </style></head>
 <body><main class="wrap">
 <section class="topbar">
@@ -386,6 +393,28 @@ function siteHome(p){return p.home||((p.id==='p32'||p.id==='skr-skr1-cc-9'||p.na
 function recommendationStars(resource){const scores=resource&&resource.scores||{};const keys=['more','speed','clean','stable'];const values=keys.map(key=>Number(scores[key]));if(values.some(value=>!Number.isFinite(value)))return 0;return Math.round(values.reduce((sum,value)=>sum+value,0)/keys.length)}
 function shouldKeepResource(resource,status){return resource.category==='online_video'&&['reachable','restricted'].includes(status)&&recommendationStars(resource)>=4&&resource.id!=='tdgo'&&!/tdgo\.shop$/i.test(String(resource.url||''))}
 
+let newPlatformIds=new Set();
+function updateNewPlatformTracking(synced){
+  newPlatformIds=new Set();
+  if(!synced)return;
+  try{
+    const now=new Date();
+    const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+    const key='zhuiju-new-platforms-v1';
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
+    const currentIds=sites.map(site=>String(site.id));
+    let added=[];
+    if(saved&&Array.isArray(saved.ids)){
+      const previousIds=new Set(saved.ids.map(String));
+      const todayAdded=saved.date===today&&Array.isArray(saved.newIds)?saved.newIds.map(String):[];
+      added=[...new Set([...todayAdded,...currentIds.filter(id=>!previousIds.has(id))])];
+    }
+    newPlatformIds=new Set(added);
+    localStorage.setItem(key,JSON.stringify({date:today,ids:currentIds,newIds:added}));
+  }catch(error){
+    // 本地存储不可用时不显示新标记，不影响平台列表和搜索。
+  }
+}
 function renderCards(){
   grid.innerHTML='';
   for(const p of ordered){
@@ -393,7 +422,7 @@ function renderCards(){
     el.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(el.dataset.href,'_blank','noopener,noreferrer')});
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();window.open(el.dataset.href,'_blank','noopener,noreferrer')}});
     const homeOnly=isAueteSite(p);
-    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span><span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">🪜 需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
+    el.innerHTML=`<div class="site-head"><img class="site-icon" alt="" loading="lazy"><span class="site-name">${esc(p.name)}</span>${newPlatformIds.has(String(p.id))?'<span class="new-platform-tag">新</span>':''}<span class="status-group"><span class="status ${statusClass(p.status)}">${esc(p.status)}</span>${needsLadder(p)?'<span class="ladder-tag">🪜 需要梯子</span>':''}</span></div><p class="site-desc">${esc(p.desc||'影视平台入口，点击访问首页。')}</p><div class="result empty" id="result-${p.id}">${homeOnly?'仅提供主页入口':''}</div>`;
     grid.appendChild(el);
   }
 }
@@ -473,6 +502,7 @@ async function syncFromGitHub(){
 }
 async function initialize(){
   const sync=await syncFromGitHub();
+  updateNewPlatformTracking(sync.synced);
   ordered=sites.map((site,index)=>({...site,index})).sort((a,b)=>Number(isAueteSite(a))-Number(isAueteSite(b))||a.index-b.index);
   renderCards();
   // 将剧集分区排行榜作为独立红色入口卡片，紧跟多多影视，不计入 GitHub 同步平台数。
