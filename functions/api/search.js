@@ -192,6 +192,13 @@ export async function onRequest(context) {
     return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
   }
 
+  // 注视影视的真实搜索地址已由用户在站内搜索确认：/filter?search=关键词。
+  if(id==='gaze-red'){
+    const resultUrl=new URL('/filter',origin);
+    resultUrl.searchParams.set('search',q);
+    return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
+  }
+
   // 多多影视的真实搜索地址已由用户在站内搜索确认：/search?q=关键词。
   // 直接把这个地址交给浏览器打开，避免服务端探测时被重定向到主页。
   if(id==='duoduo-yingshi'){
