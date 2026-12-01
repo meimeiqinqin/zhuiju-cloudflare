@@ -183,6 +183,12 @@ export async function onRequest(context) {
   const {host,origin:catalogOrigin}=site;
   const origin=(id==='jianyunys'||host.toLowerCase()==='jianyunys.com')?'https://jisuzhuiju.com':catalogOrigin;
 
+  // PPNIX 的真实搜索返回地址由用户确认：/cn/search/片名--.html。
+  if(id==='ppnix'||id==='p26'||host.toLowerCase()==='www.ppnix.com'||host.toLowerCase()==='ppnix.com'){
+    const resultUrl=new URL('/cn/search/'+encodeURIComponent(q)+'--.html',origin);
+    return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
+  }
+
   // SOTVLA's real search-results URL was confirmed directly by the user.
   // Return that exact browser destination instead of server-fetching it: the
   // server-side request can be redirected or served a homepage by anti-bot logic.
