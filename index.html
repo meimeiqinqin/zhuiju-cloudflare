@@ -471,7 +471,14 @@ async function searchMovies(){
     setResult(juzong.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&!isAueteSite(p));
+  // 简云影视的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const jianyun=ordered.find(p=>/简云影视/.test(String(p.name||''))||/jisuzhuiju\.com/i.test(String(p.host||''))||String(p.id||'')==='jianyun');
+  if(jianyun){
+    const searchUrl='https://jisuzhuiju.com/search?field=all&keyword='+encodeURIComponent(q);
+    setResult(jianyun.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
