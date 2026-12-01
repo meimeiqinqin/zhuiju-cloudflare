@@ -443,7 +443,14 @@ async function searchMovies(){
     setResult(ppnix.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&!isAueteSite(p));
+  // 独播库的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const dbku=ordered.find(p=>p.id==='dbku'||p.id==='p38'||String(p.host||'').toLowerCase()==='www.dbku.tv'||String(p.host||'').toLowerCase()==='dbku.tv');
+  if(dbku){
+    const searchUrl='https://www.dbku.tv/vodsearch/-------------.html?wd='+encodeURIComponent(q);
+    setResult(dbku.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
