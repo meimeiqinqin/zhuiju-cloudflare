@@ -464,7 +464,14 @@ async function searchMovies(){
     setResult(savideo.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&!isAueteSite(p));
+  // 剧踪影院的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const juzong=ordered.find(p=>/剧踪/.test(String(p.name||''))||/juzong01\\.me/i.test(String(p.host||''))||String(p.id||'')==='juzong');
+  if(juzong){
+    const searchUrl='https://www.juzong01.me/vodsearch/-------------/?wd='+encodeURIComponent(q)+'&submit=';
+    setResult(juzong.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
