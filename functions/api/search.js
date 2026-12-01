@@ -193,7 +193,7 @@ export async function onRequest(context) {
   }
 
   // 注视影视的真实搜索地址已由用户在站内搜索确认：/filter?search=关键词。
-  if(id==='gaze-red'){
+  if(id==='gaze-red'||id==='p30'||host.toLowerCase()==='gaze.red'){
     const resultUrl=new URL('/filter',origin);
     resultUrl.searchParams.set('search',q);
     return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
