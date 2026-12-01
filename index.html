@@ -450,7 +450,14 @@ async function searchMovies(){
     setResult(dbku.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&!isAueteSite(p));
+  // 饭搭子影视的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const fdzys=ordered.find(p=>/饭搭子/.test(String(p.name||''))||/fdzys\\.com/i.test(String(p.host||''))||String(p.id||'')==='fdzys');
+  if(fdzys){
+    const searchUrl='https://fdzys.com/yu-'+encodeURIComponent(q)+'-xianguan-de-yingpian-shippin-zhibo';
+    setResult(fdzys.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
