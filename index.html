@@ -436,7 +436,14 @@ async function searchMovies(){
     setResult(dyrs.id,{title:q,url:searchUrl.href,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&!isAueteSite(p));
+  // PPNIX 的真实搜索返回页由用户确认，前端直接盖章并设置跳转，避免后端请求失败影响结果。
+  const ppnix=ordered.find(p=>p.id==='ppnix'||p.id==='p26'||String(p.host||'').toLowerCase()==='www.ppnix.com'||String(p.host||'').toLowerCase()==='ppnix.com');
+  if(ppnix){
+    const searchUrl='https://www.ppnix.com/cn/search/'+encodeURIComponent(q)+'--.html';
+    setResult(ppnix.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
