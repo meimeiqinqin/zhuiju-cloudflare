@@ -457,7 +457,14 @@ async function searchMovies(){
     setResult(fdzys.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&!isAueteSite(p));
+  // SA视频的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const savideo=ordered.find(p=>/SA视频/i.test(String(p.name||''))||/lsjys11\\.com/i.test(String(p.host||''))||String(p.id||'')==='sa-video');
+  if(savideo){
+    const searchUrl='https://www.lsjys11.com/search?keywords='+encodeURIComponent(q);
+    setResult(savideo.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
