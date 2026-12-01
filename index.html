@@ -478,7 +478,14 @@ async function searchMovies(){
     setResult(jianyun.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&!isAueteSite(p));
+  // 豆花电影网的真实搜索返回页由用户确认，前端直接盖章并设置跳转。
+  const douhua=ordered.find(p=>/豆花/.test(String(p.name||''))||/dhvideo\.cc/i.test(String(p.host||''))||String(p.id||'')==='douhua');
+  if(douhua){
+    const searchUrl='https://dhvideo.cc/s.html?name='+encodeURIComponent(q)+'&sion_id=6b0562e83d91cfbd0def06bf';
+    setResult(douhua.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&p!==douhua&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
