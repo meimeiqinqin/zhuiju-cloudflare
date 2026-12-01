@@ -192,6 +192,12 @@ export async function onRequest(context) {
     return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
   }
 
+  // 爱壹帆的真实搜索地址已由用户在站内搜索确认：/search/片名。
+  if(id==='iyf'||id==='p39'||host.toLowerCase()==='iyf.tv'||host.toLowerCase()==='www.iyf.tv'){
+    const resultUrl=new URL('/search/'+encodeURIComponent(q),origin);
+    return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
+  }
+
   // 注视影视的真实搜索地址已由用户在站内搜索确认：/filter?search=关键词。
   if(id==='gaze-red'||id==='p30'||host.toLowerCase()==='gaze.red'){
     const resultUrl=new URL('/filter',origin);
