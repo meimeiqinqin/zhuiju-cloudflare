@@ -192,6 +192,15 @@ export async function onRequest(context) {
     return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
   }
 
+  // 电影人生的真实搜索返回地址由用户确认，搜索词放入 name 参数。
+  if(id==='dyrs'||id==='p24'||host.toLowerCase()==='dyrs.tv'){
+    const resultUrl=new URL('https://viprs4.cc/s.html');
+    resultUrl.searchParams.set('attack_key','110');
+    resultUrl.searchParams.set('name',q);
+    resultUrl.searchParams.set('sion_id','6b0f54c4ca119aaf864a3fff');
+    return json(200,{result:{title:q,url:resultUrl.href,type:'search',label:'打开站内搜索结果 ↗'}});
+  }
+
   // 爱壹帆的真实搜索地址已由用户在站内搜索确认：/search/片名。
   if(id==='iyf'||id==='p39'||host.toLowerCase()==='iyf.tv'||host.toLowerCase()==='www.iyf.tv'){
     const resultUrl=new URL('/search/'+encodeURIComponent(q),origin);
