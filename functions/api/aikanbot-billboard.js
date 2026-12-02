@@ -66,8 +66,7 @@ export async function onRequest() {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml',
         'Referer': 'https://wholesale.aikanbot.com/'
-      },
-      signal: AbortSignal.timeout(8000)
+      }
     });
     if (!response.ok) throw new Error('榜单来源返回 HTTP ' + response.status);
     const html = await response.text();
