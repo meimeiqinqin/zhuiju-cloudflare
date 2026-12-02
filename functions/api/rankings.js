@@ -91,7 +91,7 @@ export async function onRequest() {
     let lastError = '';
     for (const url of [SOURCE_URL, FALLBACK_URL]) {
       try {
-        const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`, { headers });
+        const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`, { headers, signal: AbortSignal.timeout(8000) });
         if (!response.ok) throw new Error(`Maoyan returned ${response.status}`);
         rows = extractRows(await response.text());
         if (rows.length) { usedUrl = url; break; }
