@@ -617,7 +617,7 @@ async function loadAikanbotBillboard(){
   aikanbotRefresh.disabled=true;aikanbotRefresh.textContent='更新中…';
   aikanbotGrid.innerHTML='<div class="rank-loading">正在获取爱看机器人豆瓣榜单…</div>';
   try{
-    const response=await fetch('/api/aikanbot-billboard?_='+Date.now(),{cache:'no-store'});
+    const response=await fetch('/api/aikanbot-billboard?_='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'榜单更新失败');
     renderAikanbotBillboard(data);
@@ -673,7 +673,7 @@ async function loadRankings(){
   rankRefresh.disabled=true;rankRefresh.textContent='更新中…';
   rankGrid.innerHTML='<div class="rank-loading">正在获取猫眼电视剧＋网络剧榜单…</div>';
   try{
-    const response=await fetch(`/api/rankings?_=${Date.now()}`,{cache:'no-store'});
+    const response=await fetch(`/api/rankings?_=${Date.now()}`,{cache:'no-store',signal:AbortSignal.timeout(12000)});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'榜单更新失败');
     renderRankings(data);
