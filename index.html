@@ -38,7 +38,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.search-panel,.site,.windowbar{background:rgba(255,255,255,.96)}}
 
 .rank-section{margin:34px 0 8px;padding:22px;border:1px solid rgba(255,255,255,.96);border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.42));backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);box-shadow:0 14px 38px rgba(75,94,127,.09),inset 0 1px 0 #fff}
-.rank-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.rank-eyebrow{font-size:9px;letter-spacing:2.1px;color:#86a2c9;font-weight:800}.rank-heading h2{margin:4px 0 2px;font-size:23px;letter-spacing:-.5px;color:#2c3d57}.rank-heading p{margin:0;color:#8592a6;font-size:12px}.rank-refresh{height:38px;padding:0 15px;font-size:12px;border-radius:11px;white-space:nowrap}.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.rank-card{min-width:0;padding:14px 13px 10px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(255,255,255,.56);box-shadow:0 5px 18px rgba(75,94,127,.055),inset 0 1px 0 #fff}.rank-card h3{margin:0 0 10px;font-size:14px;color:#405b80;display:flex;align-items:center;gap:7px}.rank-card h3:before{content:"";width:6px;height:16px;border-radius:5px;background:linear-gradient(180deg,#9fc2f1,#6f99d2)}.rank-list{list-style:none;padding:0;margin:0}.rank-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(199,211,229,.34);min-width:0}.rank-no{width:18px;flex:0 0 18px;text-align:center;color:#94a1b4;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}.rank-list li:nth-child(-n+3) .rank-no{color:#648dc3}.rank-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:none;padding:0;height:auto;border-radius:0;box-shadow:none;color:#354761;text-align:left;font-size:12px;font-weight:650;cursor:pointer}.rank-title:hover{transform:none;box-shadow:none;background:none;color:#477dbb;text-decoration:underline}.rank-empty,.rank-loading{grid-column:1/-1;padding:20px;text-align:center;color:#8a97a9;font-size:12px}.rank-foot{margin:13px 2px 0;color:#98a3b3;font-size:10px;line-height:1.6}.rank-error{color:#b77c72}
+.rank-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.rank-eyebrow{font-size:9px;letter-spacing:2.1px;color:#86a2c9;font-weight:800}.rank-heading h2{margin:4px 0 2px;font-size:23px;letter-spacing:-.5px;color:#2c3d57}.rank-heading p{margin:0;color:#8592a6;font-size:12px}.rank-refresh{height:38px;padding:0 15px;font-size:12px;border-radius:11px;white-space:nowrap}.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.cultivation-rank-card{grid-column:1/-1}.cultivation-title-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}.cultivation-title-list .classic-title-item{min-width:0}.cultivation-title-list .rank-title{white-space:nowrap;text-overflow:ellipsis}.cultivation-title-list .classic-title-item:nth-child(-n+3){border-top:0}@media(max-width:700px){.cultivation-title-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}.rank-card{min-width:0;padding:14px 13px 10px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(255,255,255,.56);box-shadow:0 5px 18px rgba(75,94,127,.055),inset 0 1px 0 #fff}.rank-card h3{margin:0 0 10px;font-size:14px;color:#405b80;display:flex;align-items:center;gap:7px}.rank-card h3:before{content:"";width:6px;height:16px;border-radius:5px;background:linear-gradient(180deg,#9fc2f1,#6f99d2)}.rank-list{list-style:none;padding:0;margin:0}.rank-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(199,211,229,.34);min-width:0}.rank-no{width:18px;flex:0 0 18px;text-align:center;color:#94a1b4;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}.rank-list li:nth-child(-n+3) .rank-no{color:#648dc3}.rank-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:none;padding:0;height:auto;border-radius:0;box-shadow:none;color:#354761;text-align:left;font-size:12px;font-weight:650;cursor:pointer}.rank-title:hover{transform:none;box-shadow:none;background:none;color:#477dbb;text-decoration:underline}.rank-empty,.rank-loading{grid-column:1/-1;padding:20px;text-align:center;color:#8a97a9;font-size:12px}.rank-foot{margin:13px 2px 0;color:#98a3b3;font-size:10px;line-height:1.6}.rank-error{color:#b77c72}
 @media(max-width:980px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.rank-section{margin:24px 0 4px;padding:15px 12px;border-radius:18px}.rank-heading h2{font-size:19px}.rank-heading p{font-size:11px}.rank-grid{grid-template-columns:1fr;gap:9px}.rank-card{padding:11px 12px}.rank-list li{padding:6px 0}.rank-title{font-size:13px}.rank-refresh{height:35px;padding:0 12px}}
 
@@ -362,6 +362,13 @@ document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
   </div>
   <div class="rank-grid" id="classicRankGrid"></div>
   <div class="rank-foot" id="classicRankFoot">榜单来自不同机构与评选体系，名次仅在各自榜单内有效；点击剧名搜索全站。</div>
+</section>
+<section class="rank-section" id="cultivationRankings" aria-label="修仙电视剧排行榜">
+  <div class="rank-heading">
+    <div><div class="rank-eyebrow">XIANXIA & CULTIVATION TV · TOP 30</div><h2>修仙电视剧口碑人气榜 TOP 30</h2><p>综合观众口碑、经典影响力与剧迷讨论 · 点击剧名只搜索片名</p></div>
+  </div>
+  <div class="rank-grid cultivation-rank-grid" id="cultivationRankGrid"></div>
+  <div class="rank-foot">参考豆瓣观众评分讨论、虎扑影视区经典仙侠剧讨论及海外华语剧迷评分整理；综合编辑排序，非单一平台官方榜单。</div>
 </section>
 </main>
 <script>
@@ -711,7 +718,31 @@ function renderClassicRankings(){
   card.appendChild(list);grid.appendChild(card);
  }
 }
+
 renderClassicRankings();
+
+const cultivationTitles=[
+'仙剑奇侠传','仙剑奇侠传三','琉璃','香蜜沉沉烬如霜','苍兰诀',
+'古剑奇谭','花千骨','三生三世十里桃花','宸汐缘','三生三世枕上书',
+'青云志','蜀山战纪之剑侠传奇','将夜','择天记','斗破苍穹',
+'武动乾坤','天乩之白蛇传说','沉香如屑','沉香重华','千古玦尘',
+'长月烬明','重紫','仙台有树','凡人修仙传','轩辕剑之天之痕',
+'仙剑云之凡','古剑奇谭二','蜀山战纪2踏火行歌','莽荒纪','剑王朝'
+];
+function renderCultivationRankings(){
+ const grid=document.getElementById('cultivationRankGrid');if(!grid)return;
+ grid.innerHTML='';
+ const card=document.createElement('section');card.className='rank-card cultivation-rank-card';
+ const list=document.createElement('div');list.className='rank-list cultivation-title-list';
+ cultivationTitles.forEach(name=>{
+  const li=document.createElement('div');li.className='classic-title-item';
+  const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=name;title.title='搜索《'+name+'》';
+  title.addEventListener('click',()=>{queryInput.value=name;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
+  li.appendChild(title);list.appendChild(li);
+ });
+ card.appendChild(list);grid.appendChild(card);
+}
+renderCultivationRankings();
 
 initialize();
 </script></body></html>
