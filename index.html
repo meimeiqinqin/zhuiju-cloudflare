@@ -695,10 +695,6 @@ const classicRankSources=[
  {name:'BBC · 21世纪百大剧集 TOP 20',source:'BBC Culture · 206位国际业内人士评选；按原榜前20顺序',url:'https://www.bbc.com/culture/article/20211015-the-100-greatest-tv-series-of-the-21st-century',items:['火线','广告狂人','绝命毒师','伦敦生活','权力的游戏','我可以毁掉你','守望尘世','美国谍梦','办公室','继承之战','马男波杰克','六尺之下','双峰：回归','亚特兰大','切尔诺贝利','王冠','我为喜剧狂','朽木','迷失','幕后危机']},
  {name:'纽约时报 · 21世纪百大剧集 TOP 20',source:'The New York Times · 500余位演员、主创与业内人士评选；精选20部',url:'https://www.nytimes.com/interactive/2026/arts/television/best-tv-shows-21st-century.html',items:['绝命毒师','火线','广告狂人','继承之战','伦敦生活','权力的游戏','副总统','我为喜剧狂','抑制热情','亚特兰大','办公室','发展受阻','女孩','胜利之光','六尺之下','办公室','美国谍梦','我可以毁掉你','切尔诺贝利','王冠']}
 ];
-/* 经典榜单仅显示片名，不显示排名数字、来源说明或外链 */
-.classic-title-list{list-style:none!important}
-.classic-title-item{list-style:none!important;margin:0;padding:0}
-.classic-title-item::marker{content:""}
 function renderClassicRankings(){
  const grid=document.getElementById('classicRankGrid');if(!grid)return;
  grid.innerHTML='';
