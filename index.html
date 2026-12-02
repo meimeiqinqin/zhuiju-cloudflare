@@ -695,24 +695,24 @@ const classicRankSources=[
  {name:'BBC · 21世纪百大剧集 TOP 20',source:'BBC Culture · 206位国际业内人士评选；按原榜前20顺序',url:'https://www.bbc.com/culture/article/20211015-the-100-greatest-tv-series-of-the-21st-century',items:['火线','广告狂人','绝命毒师','伦敦生活','权力的游戏','我可以毁掉你','守望尘世','美国谍梦','办公室（英版）','继承之战','马男波杰克','六尺之下','双峰：回归','亚特兰大','切尔诺贝利','王冠','我为喜剧狂','朽木','迷失','幕后危机']},
  {name:'纽约时报 · 21世纪百大剧集 TOP 20',source:'The New York Times · 500余位演员、主创与业内人士评选；精选20部',url:'https://www.nytimes.com/interactive/2026/arts/television/best-tv-shows-21st-century.html',items:['绝命毒师','火线','广告狂人','继承之战','伦敦生活','权力的游戏','副总统','我为喜剧狂','抑制热情','亚特兰大','办公室（美国版）','发展受阻','女孩','胜利之光','六尺之下','办公室（英国版）','美国谍梦','我可以毁掉你','切尔诺贝利','王冠']}
 ];
+/* 经典榜单仅显示片名，不显示排名数字、来源说明或外链 */
+.classic-title-list{list-style:none!important}
+.classic-title-item{list-style:none!important;margin:0;padding:0}
+.classic-title-item::marker{content:""}
 function renderClassicRankings(){
  const grid=document.getElementById('classicRankGrid');if(!grid)return;
  grid.innerHTML='';
  for(const cfg of classicRankSources){
   const card=document.createElement('section');card.className='rank-card';
   const heading=document.createElement('h3');heading.textContent=cfg.name;card.appendChild(heading);
-  const source=document.createElement('div');source.style.cssText='font-size:10px;color:#8b98aa;margin:-5px 0 9px;line-height:1.5';source.textContent=cfg.source;card.appendChild(source);
-  const list=document.createElement('ol');list.className='rank-list';
-  cfg.items.forEach((name,index)=>{
-   const li=document.createElement('li');
-   const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
+  const list=document.createElement('div');list.className='rank-list classic-title-list';
+  cfg.items.forEach(name=>{
+   const li=document.createElement('div');li.className='classic-title-item';
    const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=name;title.title='搜索《'+name+'》';
    title.addEventListener('click',()=>{queryInput.value=name;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
-   li.append(no,title);list.appendChild(li);
+   li.appendChild(title);list.appendChild(li);
   });
-  card.appendChild(list);
-  const link=document.createElement('a');link.href=cfg.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='查看原榜单 ↗';link.style.cssText='display:inline-block;margin-top:10px;font-size:10px;color:#6488b7;text-decoration:none';
-  card.appendChild(link);grid.appendChild(card);
+  card.appendChild(list);grid.appendChild(card);
  }
 }
 renderClassicRankings();
