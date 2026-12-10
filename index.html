@@ -299,7 +299,7 @@ button{height:54px;border:1px solid rgba(255,255,255,.95);border-radius:13px;bac
 <section class="topbar">
   <div class="brand-glass" id="syncTitle" aria-label="今日同步 33 个平台 · 更新时间：2026/11/30 09:14:47"><span class="brand-title">今日同步 33 个平台 · 更新时间：2026/11/30 09:14:47</span></div>
   <div class="search-panel">
-    <div class="searchrow"><input id="movieQuery" type="search" placeholder="两京十五日" autocomplete="off"><button id="searchBtn">搜索影片</button></div>
+    <div class="searchrow"><input id="movieQuery" type="search" placeholder="两京十五日" autocomplete="off" list="movieQueryHistory"><datalist id="movieQueryHistory"></datalist><button id="searchBtn">搜索影片</button></div>
   </div>
 </section>
 
@@ -427,8 +427,32 @@ function setResult(id,item){
   box.className='result';box.replaceChildren(a);
 }
 async function worker(queue,fn,count=10){let next=0;const runners=Array.from({length:Math.min(count,queue.length)},async()=>{while(next<queue.length){const i=next++;await fn(queue[i],i)}});await Promise.all(runners)}
+const movieQueryHistory=document.getElementById('movieQueryHistory');
+const movieQueryHistoryKey='zhuiju-search-history-v1';
+function loadMovieQueryHistory(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(movieQueryHistoryKey)||'[]');
+    return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.trim()).slice(0,50):[];
+  }catch(e){return []}
+}
+function renderMovieQueryHistory(){
+  if(!movieQueryHistory)return;
+  movieQueryHistory.replaceChildren();
+  loadMovieQueryHistory().forEach(q=>{
+    const option=document.createElement('option');option.value=q;movieQueryHistory.appendChild(option);
+  });
+}
+function rememberMovieQuery(q){
+  q=String(q||'').trim();if(!q)return;
+  const history=loadMovieQueryHistory().filter(item=>item!==q);
+  history.unshift(q);
+  try{localStorage.setItem(movieQueryHistoryKey,JSON.stringify(history.slice(0,50)))}catch(e){}
+  renderMovieQueryHistory();
+}
+renderMovieQueryHistory();
+
 async function searchMovies(){
-  const q=queryInput.value.trim();if(!q){queryInput.focus();return}
+  const q=queryInput.value.trim();if(!q){queryInput.focus();return}rememberMovieQuery(q);
   if(!ordered.length)return;
   const run=++activeRun;btn.disabled=true;btn.textContent='搜索中…';
   for(const p of ordered){const box=document.getElementById('result-'+p.id);const card=box.closest('.site');if(card)card.dataset.href=card.dataset.home;if(isAueteSite(p)){box.className='result empty';box.textContent='仅提供主页入口';continue;}box.className='result loading';box.textContent='';}
