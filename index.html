@@ -369,6 +369,12 @@ document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
   </div>
   <div class="rank-grid cultivation-rank-grid" id="cultivationRankGrid"></div>
   <div class="rank-foot">参考豆瓣观众评分讨论、虎扑影视区经典仙侠剧讨论及海外华语剧迷评分整理；综合编辑排序，非单一平台官方榜单。</div>
+</section><section class="rank-section" id="westernRecentRankings" aria-label="近期美剧英剧排行榜">
+  <div class="rank-heading">
+    <div><div class="rank-eyebrow">RECENT US & UK TV SERIES · 2025–2026</div><h2>近期美剧英剧排行榜</h2><p>近期新剧与新季口碑人气精选 · 点击剧名只搜索片名</p></div>
+  </div>
+  <div class="rank-grid" id="westernRecentRankGrid"></div>
+  <div class="rank-foot">综合近期播出热度、观众口碑与媒体/剧迷讨论整理；并非实时官方评分排名。榜单以剧名为搜索词。</div>
 </section>
 </main>
 <script>
@@ -810,7 +816,30 @@ function renderCultivationRankings(){
  });
  card.appendChild(list);grid.appendChild(card);
 }
+
 renderCultivationRankings();
+
+const westernRecentTitles=[
+'人生切割术','白莲花度假村','最后生还者','黑镜','星期三','怪奇物语','安多','熊家餐馆','绝命毒师：续篇？',
+'夜班经理','慢马','流人','豺狼的日子','投行风云','龙之家族','权力的游戏：七王国的骑士','辐射','猎魔人','侠探杰克',
+'大楼里只有谋杀','真探：夜之国','幕府将军','企鹅人','驯鹿宝贝','免责声明','毒枭：墨西哥','外交官','头号外交官','黄石','1923',
+'黑袍纠察队','光环','星际迷航：奇异新世界','地球脉动','万物生灵','浴血黑帮：不死之人','神探夏洛克','王冠','伦敦生活','正常人',
+'黑暗物质','布里奇顿','呼叫助产士','性爱自修室','绅士们','夜访吸血鬼','小镇疑云','杀死伊芙','9号秘事','好兆头'
+];
+function renderWesternRecentRankings(){
+ const grid=document.getElementById('westernRecentRankGrid');if(!grid)return;
+ grid.innerHTML='';
+ const card=document.createElement('section');card.className='rank-card cultivation-rank-card';
+ const list=document.createElement('div');list.className='rank-list cultivation-title-list';
+ westernRecentTitles.forEach(name=>{
+  const li=document.createElement('div');li.className='classic-title-item';
+  const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=name;title.title='搜索《'+name+'》';
+  title.addEventListener('click',()=>{queryInput.value=name;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
+  li.appendChild(title);list.appendChild(li);
+ });
+ card.appendChild(list);grid.appendChild(card);
+}
+renderWesternRecentRankings();
 
 initialize();
 </script></body></html>
