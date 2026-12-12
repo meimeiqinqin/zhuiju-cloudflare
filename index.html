@@ -550,7 +550,14 @@ async function searchMovies(){
     setResult(chuangxiang.id,{title:q,url:searchUrl,type:'search'});
     searchPages++;
   }
-  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&p!==douhua&&p!==xigua&&p!==chuangxiang&&!isAueteSite(p));
+  // 映象星球的搜索返回页由用户确认：/search?wd=片名。
+  const yxxq=ordered.find(p=>/映象星球/.test(String(p.name||''))||/yxxq61\\.cc/i.test(String(p.host||''))||String(p.id||'')==='yxxq');
+  if(yxxq){
+    const searchUrl='https://www.yxxq61.cc/search?wd='+encodeURIComponent(q);
+    setResult(yxxq.id,{title:q,url:searchUrl,type:'search'});
+    searchPages++;
+  }
+  const otherSites=ordered.filter(p=>p!==kankanya&&p!==dyrs&&p!==ppnix&&p!==dbku&&p!==fdzys&&p!==savideo&&p!==juzong&&p!==jianyun&&p!==douhua&&p!==xigua&&p!==chuangxiang&&p!==yxxq&&!isAueteSite(p));
   await worker(otherSites,async p=>{
     try{
       const response=await fetch(`/api/search?site=${encodeURIComponent(p.id)}&q=${encodeURIComponent(q)}`,{headers:{'Accept':'application/json'}});
