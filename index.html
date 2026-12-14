@@ -376,6 +376,13 @@ document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
   <div class="rank-grid" id="westernRecentRankGrid"></div>
   <div class="rank-foot">综合近期播出热度、观众口碑与媒体/剧迷讨论整理；并非实时官方评分排名。榜单以剧名为搜索词。</div>
 </section>
+<section class="rank-section" id="tightPacingRankings" aria-label="剧情紧凑上头追剧排行榜">
+  <div class="rank-heading">
+    <div><div class="rank-eyebrow">BINGE-WORTHY & FAST-PACED TV · 2017–2026</div><h2>剧情紧凑、上头追剧排行榜 TOP 50</h2><p>2017年至今 · 优先高悬念、强推进、反转与集集有钩子 · 点击剧名只搜索片名</p></div>
+  </div>
+  <div class="rank-grid" id="tightPacingRankGrid"></div>
+  <div class="rank-foot">编辑综合排序：重点参考追剧论坛/社区的“上头、停不下来、节奏快”讨论（Reddit r/televisionsuggestions、豆瓣悬疑剧讨论与评分榜等），并结合剧情推进密度、悬念连续性、集数/注水情况。不是官方评分榜；偏悬疑、犯罪、动作、 survival 与高概念剧情。</div>
+</section>
 <section class="rank-section" id="globalNonChinaRankings" aria-label="近三年全球非中国电视剧热度排行榜">
   <div class="rank-heading">
     <div><div class="rank-eyebrow">GLOBAL TV HEAT · 2024–2026 · EXCLUDING CHINA</div><h2>近三年全球电视剧热度榜（除中国）TOP 50</h2><p>参考全球观看量、播放时长、跨地区传播及讨论热度 · 点击剧名只搜索片名</p></div>
@@ -855,6 +862,75 @@ function renderWesternRecentRankings(){
 }
 renderWesternRecentRankings();
 
+
+// 2017年至今：剧情推进密度、悬念/反转、观众论坛“上头追看”反馈的编辑性综合榜。
+const tightPacingTitles=[
+'白夜追凶',
+'纸钞屋',
+'暗黑',
+'无证之罪',
+'隐秘的角落',
+'沉默的真相',
+'开端',
+'黑暗荣耀',
+'弥留之国的爱丽丝',
+'鱿鱼游戏',
+'狂飙',
+'漫长的季节',
+'长安十二时辰',
+'唐朝诡事录',
+'繁城之下',
+'三大队',
+'罚罪',
+'猎罪图鉴',
+'莲花楼',
+'终极笔记',
+'黑钱胜地',
+'毒枭：墨西哥',
+'黑袍纠察队',
+'保镖',
+'夜间特工',
+'侠探杰克',
+'豺狼的日子',
+'慢马',
+'无罪之最',
+'窥探',
+'秘密森林',
+'模范出租车',
+'弱美男英雄',
+'僵尸校园',
+'王国',
+'他人即地狱',
+'死期将至',
+'财阀家的小儿子',
+'恶之花',
+'机动搜查队404',
+'非自然死亡',
+'轮到你了',
+'3年A班：从现在起，大家都是人质',
+'重生之门',
+'猎犬',
+'庆余年',
+'赘婿',
+'亚森·罗宾',
+'捕捉',
+'纸房子：韩国篇'
+];
+function renderTightPacingRankings(){
+ const grid=document.getElementById('tightPacingRankGrid');if(!grid)return;
+ grid.innerHTML='';
+ const card=document.createElement('section');card.className='rank-card cultivation-rank-card';
+ const list=document.createElement('div');list.className='rank-list cultivation-title-list';
+ tightPacingTitles.forEach((name,index)=>{
+  const li=document.createElement('div');li.className='classic-title-item';
+  const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
+  const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=name;title.title='搜索《'+name+'》';
+  title.addEventListener('click',()=>{queryInput.value=name;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
+  li.append(no,title);list.appendChild(li);
+ });
+ card.appendChild(list);grid.appendChild(card);
+}
+renderTightPacingRankings();
 
 // 近三年全球电视剧热度榜（除中国）：依据公开全球观看数据、国际收视与跨国讨论度进行编辑性综合排序。
 const globalNonChinaTitles=[
