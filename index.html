@@ -385,10 +385,10 @@ document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
 </section>
 <section class="rank-section" id="varietyLaughRankings" aria-label="2026综艺哈哈榜">
   <div class="rank-heading">
-    <div><div class="rank-eyebrow">2026 VARIETY SHOW LAUGH RANKING · UPDATED DAILY</div><h2>2026年度综艺哈哈榜 TOP 20</h2><p>以好笑、松弛、名场面和追更欲为核心 · 五个“哈”是最高分 · 点击节目名搜索全站</p></div>
+    <div><div class="rank-eyebrow">LAST 12 MONTHS · LAUGH SCORE · UPDATED DAILY</div><h2>最近一年综艺哈哈榜 TOP 20</h2><p>统计区间：2025.12.16—2026.12.16 · 《哈哈哈哈哈》特别篇为100分基准 · 点击节目名搜索全站</p></div>
   </div>
   <div class="rank-grid" id="varietyLaughRankGrid"></div>
-  <div class="rank-foot" id="varietyLaughRankFoot">评分为编辑性娱乐观感分，不等同于豆瓣评分或平台热度。综合节目内容、观众口碑讨论、播出表现与新一期反馈；每日复核，若无实质变化则保留排名并更新核验日期。</div>
+  <div class="rank-foot" id="varietyLaughRankFoot">以《哈哈哈哈哈》（五哈）为唯一参照标尺：五哈特别篇定为100分，其他节目按实际爆笑程度、自然互动、笑点密度和持续欢乐感与其比较打分。仅纳入最近一年内播出/更新的综艺；不是豆瓣分或播放量分。每日复核节目新内容与观众反馈。</div>
 </section>
 <section class="rank-section" id="globalNonChinaRankings" aria-label="近三年全球非中国电视剧热度排行榜">
   <div class="rank-heading">
@@ -941,26 +941,26 @@ renderTightPacingRankings();
 
 // 2026年度综艺哈哈榜：五个“哈”为最高等级，属于编辑性娱乐观感评价。
 const varietyLaughShows=[
- ['现在就出发 第四季','哈哈哈哈哈','熟人局化学反应强，沈腾与出发团接梗自然'],
- ['喜人奇妙夜3','哈哈哈哈哈','喜剧作品密集，主打纯粹笑点'],
- ['哈哈哈哈哈 特别篇','哈哈哈哈','旅行真人秀熟人互动，轻松下饭'],
- ['先出发再说','哈哈哈哈','旅行真人秀，氛围轻松，观察新鲜感'],
- ['地球超新鲜 第二季','哈哈哈哈','群像互动与户外游戏，热度表现突出'],
- ['喜剧之王单口季 第三季','哈哈哈哈','单口喜剧密度高，笑点取决于演员发挥'],
- ['密室大逃脱 第八季','哈哈哈哈','密室机制、嘉宾反应和团队互动兼具'],
- ['脱口秀和Ta的朋友们 第三季','哈哈哈哈','表达型喜剧，强段子与观点输出'],
- ['开始推理吧 第四季','哈哈哈哈','推理设定与嘉宾互动，兼顾剧情和综艺感'],
- ['花儿与少年 第八季','哈哈哈哈','旅行群像，关系变化和真实反应是看点'],
- ['五十公里桃花坞 第六季','哈哈哈哈','群像社交观察，适合慢慢看熟人关系'],
- ['种地吧 第四季','哈哈哈哈','劳动纪实与群像成长，笑点偏生活流'],
- ['大哥小助理','哈哈哈','新综观察项，关注嘉宾互动和节目节奏'],
- ['披荆斩棘 2026','哈哈哈','舞台竞演为主，综艺笑点不是核心'],
- ['奔跑吧 第十季','哈哈哈','经典游戏综艺，熟悉配方，关注新环节'],
- ['心动的信号 第九季','哈哈哈','恋爱观察类，讨论度高但欢乐感因人而异'],
- ['一饭封神2','哈哈哈','美食竞技与人物表达，偏内容型综艺'],
- ['声生不息·天涯共此时','哈哈哈','音乐舞台表现为主，笑点不是主要卖点'],
- ['不想睡的星期五','哈哈哈','轻松聊天与游戏，观察后续口碑变化'],
- ['后会友期','哈哈哈','谈话与人生故事见长，温度高于爆笑']
+ ['哈哈哈哈哈 特别篇',100,'基准节目：以五哈团的真实互动、即兴反应和连续笑点作为100分标尺'],
+ ['喜人奇妙夜3',98,'喜剧作品密集，笑点直接，舞台包袱与演员临场反应突出'],
+ ['现在就出发 第四季',96,'沈腾与出发团熟人局，接梗和即兴互动很有喜感'],
+ ['地球超新鲜 第二季',93,'户外旅行与群像互动兼具，轻松感和笑点比较稳定'],
+ ['喜剧之王单口季 第三季',92,'段子密度高，优秀演员的现场表达很容易制造爆笑'],
+ ['密室大逃脱 第八季',90,'嘉宾反应、互相拆台和密室突发状况贡献笑点'],
+ ['大哥小助理',88,'新综观察项，人物反差和互动有喜剧效果'],
+ ['不想睡的星期五',87,'轻松聊天与游戏结合，嘉宾互动有笑料'],
+ ['一路向海的少年',85,'旅行群像与少年感互动，笑点自然度值得关注'],
+ ['天才厨人',84,'美食竞技中的人物反应和临场状况增加趣味'],
+ ['脱口秀和Ta的朋友们 第三季',84,'段子和观点输出强，笑点质量取决于演员发挥'],
+ ['快乐老家',83,'生活化相处与轻松游戏，观察后续内容表现'],
+ ['说唱巅峰对决2026',82,'舞台表现力强，幽默感不是节目核心'],
+ ['奔跑吧 第十季',81,'游戏环节和熟人互动有稳定笑点，但惊喜感有限'],
+ ['五十公里桃花坞 第六季',80,'群像社交观察有趣，爆笑密度不算特别高'],
+ ['种地吧 第四季',79,'生活流笑点和成员默契见长，欢乐感偏温和'],
+ ['开始推理吧 第四季',78,'推理内容优先，嘉宾互动提供部分笑点'],
+ ['花儿与少年 2026',76,'旅行中的真实反应有趣，但笑点不是主要卖点'],
+ ['披荆斩棘 2026',74,'舞台竞演和团队合作为主，纯喜剧效果有限'],
+ ['心动的信号 第九季',70,'观察与情感讨论为主，轻松片段有但爆笑较少']
 ];
 function renderVarietyLaughRankings(){
  const grid=document.getElementById('varietyLaughRankGrid');if(!grid)return;
@@ -974,13 +974,13 @@ function renderVarietyLaughRankings(){
   const wrap=document.createElement('div');wrap.style.minWidth='0';wrap.style.flex='1';
   const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=name;title.title='搜索《'+name+'》';
   title.addEventListener('click',()=>{queryInput.value=name;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
-  const rating=document.createElement('span');rating.textContent=score;rating.style.cssText='display:block;font-size:10px;color:#7896bd;margin-top:2px;font-weight:750';
+  const rating=document.createElement('span');rating.textContent=score+'分';rating.style.cssText='display:block;font-size:10px;color:#7896bd;margin-top:2px;font-weight:750';
   const desc=document.createElement('span');desc.textContent=note;desc.style.cssText='display:block;font-size:10px;color:#8995a7;white-space:normal;line-height:1.45;margin-top:2px';
   wrap.append(title,rating,desc);li.append(no,wrap);list.appendChild(li);
  });
  card.appendChild(list);grid.appendChild(card);
  const foot=document.getElementById('varietyLaughRankFoot');
- if(foot)foot.textContent='最近核验：2026-12-16。评分为编辑性娱乐观感分，不等同于豆瓣评分或平台热度。综合节目内容、观众口碑讨论、播出表现与新一期反馈；每日复核，若无实质变化则保留排名并更新核验日期。';
+ if(foot)foot.textContent='最近核验：2026-12-16。评分基准：《哈哈哈哈哈》特别篇=100分。其他节目按与五哈相比的实际爆笑程度打分，非平台热度/豆瓣分。统计最近一年内播出或更新的节目。';
 }
 renderVarietyLaughRankings();
 
