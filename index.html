@@ -383,6 +383,13 @@ document.querySelectorAll('#guanyingGrid .site[data-home]').forEach(card=>{
   <div class="rank-grid" id="tightPacingRankGrid"></div>
   <div class="rank-foot">编辑综合排序：重点参考追剧论坛/社区的“上头、停不下来、节奏快”讨论（Reddit r/televisionsuggestions、豆瓣悬疑剧讨论与评分榜等），并结合剧情推进密度、悬念连续性、集数/注水情况。不是官方评分榜；偏悬疑、犯罪、动作、 survival 与高概念剧情。</div>
 </section>
+<section class="rank-section" id="varietyLaughRankings" aria-label="2026综艺哈哈榜">
+  <div class="rank-heading">
+    <div><div class="rank-eyebrow">2026 VARIETY SHOW LAUGH RANKING · UPDATED DAILY</div><h2>2026年度综艺哈哈榜 TOP 20</h2><p>以好笑、松弛、名场面和追更欲为核心 · 五个“哈”是最高分 · 点击节目名搜索全站</p></div>
+  </div>
+  <div class="rank-grid" id="varietyLaughRankGrid"></div>
+  <div class="rank-foot" id="varietyLaughRankFoot">评分为编辑性娱乐观感分，不等同于豆瓣评分或平台热度。综合节目内容、观众口碑讨论、播出表现与新一期反馈；每日复核，若无实质变化则保留排名并更新核验日期。</div>
+</section>
 <section class="rank-section" id="globalNonChinaRankings" aria-label="近三年全球非中国电视剧热度排行榜">
   <div class="rank-heading">
     <div><div class="rank-eyebrow">GLOBAL TV HEAT · 2024–2026 · EXCLUDING CHINA</div><h2>近三年全球电视剧热度榜（除中国）TOP 50</h2><p>参考全球观看量、播放时长、跨地区传播及讨论热度 · 点击剧名只搜索片名</p></div>
@@ -931,6 +938,51 @@ function renderTightPacingRankings(){
  card.appendChild(list);grid.appendChild(card);
 }
 renderTightPacingRankings();
+
+// 2026年度综艺哈哈榜：五个“哈”为最高等级，属于编辑性娱乐观感评价。
+const varietyLaughShows=[
+ ['现在就出发 第四季','哈哈哈哈哈','熟人局化学反应强，沈腾与出发团接梗自然'],
+ ['喜人奇妙夜3','哈哈哈哈哈','喜剧作品密集，主打纯粹笑点'],
+ ['哈哈哈哈哈 特别篇','哈哈哈哈','旅行真人秀熟人互动，轻松下饭'],
+ ['先出发再说','哈哈哈哈','旅行真人秀，氛围轻松，观察新鲜感'],
+ ['地球超新鲜 第二季','哈哈哈哈','群像互动与户外游戏，热度表现突出'],
+ ['喜剧之王单口季 第三季','哈哈哈哈','单口喜剧密度高，笑点取决于演员发挥'],
+ ['密室大逃脱 第八季','哈哈哈哈','密室机制、嘉宾反应和团队互动兼具'],
+ ['脱口秀和Ta的朋友们 第三季','哈哈哈哈','表达型喜剧，强段子与观点输出'],
+ ['开始推理吧 第四季','哈哈哈哈','推理设定与嘉宾互动，兼顾剧情和综艺感'],
+ ['花儿与少年 第八季','哈哈哈哈','旅行群像，关系变化和真实反应是看点'],
+ ['五十公里桃花坞 第六季','哈哈哈哈','群像社交观察，适合慢慢看熟人关系'],
+ ['种地吧 第四季','哈哈哈哈','劳动纪实与群像成长，笑点偏生活流'],
+ ['大哥小助理','哈哈哈','新综观察项，关注嘉宾互动和节目节奏'],
+ ['披荆斩棘 2026','哈哈哈','舞台竞演为主，综艺笑点不是核心'],
+ ['奔跑吧 第十季','哈哈哈','经典游戏综艺，熟悉配方，关注新环节'],
+ ['心动的信号 第九季','哈哈哈','恋爱观察类，讨论度高但欢乐感因人而异'],
+ ['一饭封神2','哈哈哈','美食竞技与人物表达，偏内容型综艺'],
+ ['声生不息·天涯共此时','哈哈哈','音乐舞台表现为主，笑点不是主要卖点'],
+ ['不想睡的星期五','哈哈哈','轻松聊天与游戏，观察后续口碑变化'],
+ ['后会友期','哈哈哈','谈话与人生故事见长，温度高于爆笑']
+];
+function renderVarietyLaughRankings(){
+ const grid=document.getElementById('varietyLaughRankGrid');if(!grid)return;
+ grid.innerHTML='';
+ const card=document.createElement('section');card.className='rank-card cultivation-rank-card';
+ const list=document.createElement('div');list.className='rank-list cultivation-title-list';
+ varietyLaughShows.forEach((item,index)=>{
+  const [name,score,note]=item;
+  const li=document.createElement('div');li.className='classic-title-item';
+  const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
+  const wrap=document.createElement('div');wrap.style.minWidth='0';wrap.style.flex='1';
+  const title=document.createElement('button');title.type='button';title.className='rank-title';title.textContent=name;title.title='搜索《'+name+'》';
+  title.addEventListener('click',()=>{queryInput.value=name;searchMovies();window.scrollTo({top:0,behavior:'smooth'})});
+  const rating=document.createElement('span');rating.textContent=score;rating.style.cssText='display:block;font-size:10px;color:#7896bd;margin-top:2px;font-weight:750';
+  const desc=document.createElement('span');desc.textContent=note;desc.style.cssText='display:block;font-size:10px;color:#8995a7;white-space:normal;line-height:1.45;margin-top:2px';
+  wrap.append(title,rating,desc);li.append(no,wrap);list.appendChild(li);
+ });
+ card.appendChild(list);grid.appendChild(card);
+ const foot=document.getElementById('varietyLaughRankFoot');
+ if(foot)foot.textContent='最近核验：2026-12-16。评分为编辑性娱乐观感分，不等同于豆瓣评分或平台热度。综合节目内容、观众口碑讨论、播出表现与新一期反馈；每日复核，若无实质变化则保留排名并更新核验日期。';
+}
+renderVarietyLaughRankings();
 
 // 近三年全球电视剧热度榜（除中国）：依据公开全球观看数据、国际收视与跨国讨论度进行编辑性综合排序。
 const globalNonChinaTitles=[
